@@ -21,6 +21,23 @@ const STACK: [string, string][] = [
   ["자동화", "반복 일 줄이기"],
 ];
 
+const SERVICES: [string, string][] = [
+  ["AI가 들어간 웹사이트", "계획을 넣으면 답이 나오는, 실제로 쓰는 화면을 만들어요."],
+  ["글 바꾸는 관리자 페이지", "어려운 코드 없이, 글과 내용을 직접 바꿀 수 있게 해요."],
+  ["문의 메일 받기", "사이트에서 보낸 문의가 메일로 바로 오게 해요."],
+  ["검색에 뜨게 하기", "구글과 네이버에서 찾을 수 있게 기본 준비를 해요."],
+  ["반복 일 줄이기", "매번 손으로 하던 일을 자동으로 돌게 만들어요."],
+  ["블로그와 채널 잇기", "글 하나를 여러 곳에 올리기 쉽게 이어줘요."],
+];
+
+const PROCESS: [string, string][] = [
+  ["이야기 듣기", "무엇을 만들고 싶은지, 누가 쓸 건지 먼저 들어요."],
+  ["쉬운 그림으로 정하기", "화면에 무엇이 들어갈지 짧고 쉽게 정리해요."],
+  ["직접 만들기", "작게라도 실제로 되는 것부터 만들어요."],
+  ["같이 눌러보기", "휴대폰과 컴퓨터에서 직접 눌러보고 고쳐요."],
+  ["올리고 알려주기", "인터넷에 올리고, 글 바꾸는 법까지 알려줘요."],
+];
+
 const FAQ: [string, string][] = [
   [
     "AI 웹 서비스 개발자는 무슨 일을 하나요?",
@@ -35,6 +52,14 @@ const FAQ: [string, string][] = [
     "매달 내는 게 아니에요. 한 번 쓸 때마다 조금씩 내요.",
   ],
   ["문의는 어떻게 하나요?", "아래 칸에 써서 보내면 메일로 답해요."],
+  [
+    "만든 뒤에 글은 제가 바꿀 수 있나요?",
+    "네. 관리자 페이지에서 직접 바꿀 수 있게 만들어요. 이 사이트도 그렇게 바꿔요.",
+  ],
+  [
+    "휴대폰에서도 잘 보이나요?",
+    "네. 휴대폰과 컴퓨터 둘 다에서 보기 좋게 만들어요.",
+  ],
 ];
 
 
@@ -87,10 +112,10 @@ export default function HomeClient({
   }, [serverStored]);
 
   const steps: [string, string, string][] = [
-    ["1", "문제", content.featuredProblem],
-    ["2", "생각", content.featuredDesign],
-    ["3", "만든 것", content.featuredBuild],
-    ["4", "확인", content.featuredVerify],
+    ["1", "자주 생기는 문제", content.featuredProblem],
+    ["2", "제가 본 점", content.featuredDesign],
+    ["3", "직접 만든 것", content.featuredBuild],
+    ["4", "달라진 점", content.featuredVerify],
   ];
 
   return (
@@ -102,6 +127,7 @@ export default function HomeClient({
           </a>
           <nav aria-label="주요 섹션">
             <a href="#about">소개</a>
+            <a href="#services">할 수 있는 일</a>
             <a href="#demo">샘플 체험</a>
             <a href="#project">프로젝트</a>
             <a href="#contact">문의</a>
@@ -136,9 +162,8 @@ export default function HomeClient({
         <section id="about" className="alt">
           <div className="wrap">
             <p className="kicker">마이키 소개</p>
-            <h2>
-              {content.name}, {content.role}
-            </h2>
+            <h2>안녕하세요, {content.name}예요.</h2>
+            <p className="lead">{content.role}로 일하고 있어요.</p>
             <p className="big-line">{content.philosophy}</p>
             <p className="lead">{content.about}</p>
             <div className="facts">
@@ -146,6 +171,22 @@ export default function HomeClient({
                 <article className="fact" key={label}>
                   <strong>{num}</strong>
                   <span>{label}</span>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="services">
+          <div className="wrap">
+            <p className="kicker">할 수 있는 일</p>
+            <h2>이런 걸 만들 수 있어요.</h2>
+            <p className="lead">어려운 말은 빼고, 실제로 되는 것만 적었어요.</p>
+            <div className="cards">
+              {SERVICES.map(([title, body]) => (
+                <article className="card" key={title}>
+                  <h3>{title}</h3>
+                  <p>{body}</p>
                 </article>
               ))}
             </div>
@@ -219,6 +260,22 @@ export default function HomeClient({
                 </span>
               ))}
             </p>
+          </div>
+        </section>
+
+        <section id="process">
+          <div className="wrap">
+            <p className="kicker">일하는 순서</p>
+            <h2>이렇게 진행해요.</h2>
+            <div className="steps">
+              {PROCESS.map(([title, body], i) => (
+                <article className="step" key={title}>
+                  <div className="no">{i + 1}</div>
+                  <h3>{title}</h3>
+                  <p>{body}</p>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 

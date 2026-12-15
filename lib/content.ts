@@ -50,7 +50,7 @@ export const defaultContent: SiteContent = {
   featuredBuild:
     "이 사이트와 같은 기술로 만들었어요. 네 쪽에서 따져보는 AI가 핵심이에요.",
   featuredVerify:
-    "점수는 성공할 확률이 아니에요. 위험한 곳을 알려주는 숫자예요. 아래 예시에서 바로 볼 수 있어요.",
+    "시작하기 전에 위험한 곳과 먼저 답할 질문을 볼 수 있어요. 위 예시에서 바로 눌러보세요.",
   projects: [
     {
       title: "스킬자판기 · AI 크래시테스트",
@@ -94,7 +94,7 @@ const STRING_KEYS = [
  * new default, so production (Supabase) shows the easy copy without an
  * admin save. Anything the owner actually changed is kept as-is.
  */
-const LEGACY_DEFAULTS: Partial<Record<(typeof STRING_KEYS)[number], string>> = {
+const LEGACY_DEFAULTS: Partial<Record<(typeof STRING_KEYS)[number], string | string[]>> = {
   headline: "실행 전에 실패할 이유부터 찾는 AI 웹 개발자, 마이키입니다.",
   subheadline:
     "AI 웹 서비스 개발자 마이키의 포트폴리오입니다. 만든 것으로 증명합니다.",
@@ -107,7 +107,10 @@ const LEGACY_DEFAULTS: Partial<Record<(typeof STRING_KEYS)[number], string>> = {
   featuredProblem: "되돌리기 어려운 결정, 약점은 실행 후에 드러납니다.",
   featuredDesign: "AI 스킬을 골라 쓴 만큼만 결제. 대표 상품은 크래시테스트.",
   featuredBuild: "Next.js + Supabase. 네 방향 AI 토론 엔진.",
-  featuredVerify: "점수는 성공 확률이 아닌 위험 진단. 아래 샘플에서 바로 확인.",
+  featuredVerify: [
+    "점수는 성공 확률이 아닌 위험 진단. 아래 샘플에서 바로 확인.",
+    "점수는 성공할 확률이 아니에요. 위험한 곳을 알려주는 숫자예요. 아래 예시에서 바로 볼 수 있어요.",
+  ],
 };
 
 const LEGACY_PROJECT_TITLES = [
@@ -125,7 +128,11 @@ export function mergeContent(raw: unknown): SiteContent {
     const value = input[key];
     if (typeof value === "string" && value.trim()) {
       // Upgrade untouched old defaults to the new plain-language copy.
-      if (value.trim() !== LEGACY_DEFAULTS[key]) {
+      const legacy = LEGACY_DEFAULTS[key];
+      const isLegacy = Array.isArray(legacy)
+        ? legacy.includes(value.trim())
+        : value.trim() === legacy;
+      if (!isLegacy) {
         merged[key] = value.slice(0, 2000);
       }
     }
