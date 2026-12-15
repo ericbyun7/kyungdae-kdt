@@ -107,6 +107,20 @@ function isFreeNoRevenue(text: string): boolean {
   return text.includes("무료") && !REVENUE_WORDS.some((w) => text.includes(w));
 }
 
+/** Target-audience mentions: knowing who is not knowing why they use/pay. */
+const AUDIENCE_WORDS = [
+  "동네 주민", "1인 가구", "신혼부부", "자영업자", "소상공인", "직장인",
+  "대학생", "고등학생", "중학생", "초등학생", "프리랜서", "창업자",
+  "사장님", "부모님", "어르신", "반려인", "초보자", "회사원", "보호자",
+  "관광객", "외국인", "투자자", "개발자", "디자이너", "마케터",
+  "주민", "학생", "부모", "주부", "어린이", "청소년", "노인", "농민",
+  "환자", "교사", "선생님",
+];
+const REASON_WORDS = [
+  "불편", "필요", "문제", "결제", "구매", "대안", "인터뷰", "사전예약",
+  "수요", "원하", "고민", "아끼", "절약", "줄여",
+];
+
 function questionFor(rule: Rule, freeNoRevenue: boolean): string {
   if (!freeNoRevenue) return rule.question;
   if (rule.direction === "재무")
@@ -123,6 +137,34 @@ export function runCrashTest(plan: string): CrashReport {
     const risk = hits(text, rule.riskWords);
     const safe = hits(text, rule.safeWords);
     const signals = [...risk, ...safe];
+    // Partial market info: audience named, but no reason to use/pay.
+    // Split known/unknown instead of marking the whole section unknown.
+    if (rule.direction === "시장") {
+      const audience = hits(text, AUDIENCE_WORDS).slice(0, 1);
+      const hasReason = REASON_WORDS.some((w) => text.includes(w));
+      if (audience.length > 0 && hasReason && signals.length === 0) {
+        const reasons = hits(text, REASON_WORDS);
+        return {
+          direction: rule.direction,
+          status: "mentioned",
+          score: 62,
+          signals: [...audience, ...reasons],
+          finding: `대상: ${audience[0]} / 왜 쓸지: 입력에 ${quote(reasons)} 언급이 있어요. 그 불편이 실제로 돈을 낼 만큼 큰지 확인하세요.`,
+          question: questionFor(rule, freeNoRevenue),
+        };
+      }
+      if (audience.length > 0 && !hasReason && signals.length === 0) {
+        const who = freeNoRevenue ? "이용자" : "고객";
+        return {
+          direction: rule.direction,
+          status: "unknown",
+          score: null,
+          signals: audience,
+          finding: `대상: ${audience[0]} / 왜 쓰거나 결제할지: 정보 없음. 대상은 적혀 있지만, 그 사람들이 왜 쓰거나 결제할지는 입력에 없어요.`,
+          question: `${audience[0]}이(가) 왜 쓰거나 결제할까요? 첫 ${who} 10명은 어디서 만나나요?`,
+        };
+      }
+    }
     if (signals.length === 0) {
       return {
         direction: rule.direction,
