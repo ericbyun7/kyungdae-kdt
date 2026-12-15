@@ -107,6 +107,15 @@ function isFreeNoRevenue(text: string): boolean {
   return text.includes("무료") && !REVENUE_WORDS.some((w) => text.includes(w));
 }
 
+function questionFor(rule: Rule, freeNoRevenue: boolean): string {
+  if (!freeNoRevenue) return rule.question;
+  if (rule.direction === "재무")
+    return "이용자가 없어도 운영에 드는 시간과 비용을 감당할 수 있나요?";
+  if (rule.direction === "시장")
+    return "첫 이용자 10명은 누구이고, 어디서 만납니까?";
+  return rule.question;
+}
+
 export function runCrashTest(plan: string): CrashReport {
   const text = plan.slice(0, MAX_INPUT).trim();
   const freeNoRevenue = isFreeNoRevenue(text);
@@ -121,7 +130,7 @@ export function runCrashTest(plan: string): CrashReport {
         score: null,
         signals: [],
         finding: `정보 없음 — 입력에서 ${rule.topic} 언급을 찾지 못했어요. 모르는 건 모른다고 표시합니다.`,
-        question: rule.question,
+        question: questionFor(rule, freeNoRevenue),
       };
     }
     const score = Math.max(
@@ -136,13 +145,11 @@ export function runCrashTest(plan: string): CrashReport {
       score,
       signals,
       finding: adaptFree
-        ? `입력에 ${quote(signals)} 표현이 있어요. 수익이 없는 계획이라, 운영에 드는 시간과 비용을 누가 감당하는지가 먼저입니다.`
+        ? `입력에 ${quote(signals)} 표현이 있어요. 수익 방식은 정보 없음이에요. 운영에 드는 시간과 비용을 누가 감당하는지가 먼저입니다.`
         : isRisk
           ? rule.riskFinding(risk)
           : rule.mentionedFinding(signals),
-      question: adaptFree
-        ? "이용자가 없어도 운영에 드는 시간과 비용을 감당할 수 있나요?"
-        : rule.question,
+      question: questionFor(rule, freeNoRevenue),
     };
   });
 
