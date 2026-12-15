@@ -6,7 +6,36 @@ import nodemailer from "nodemailer";
  * Credentials come only from environment variables:
  * SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, CONTACT_TO.
  * When they are missing we return a clear 503 instead of failing silently.
+ *
+ * Spam protection: a honeypot field ("company") that humans never fill,
+ * plus a best-effort in-memory rate limit of 5 submissions per IP per
+ * hour. In-memory state is per server instance, so on serverless this
+ * slows floods rather than guaranteeing a hard cap.
  */
+
+const RATE_LIMIT = 5;
+const RATE_WINDOW_MS = 60 * 60 * 1000;
+const submissions = new Map<string, number[]>();
+
+function clientIp(req: Request): string {
+  const forwarded = req.headers.get("x-forwarded-for");
+  if (forwarded) return forwarded.split(",")[0].trim();
+  return req.headers.get("x-real-ip") ?? "unknown";
+}
+
+function rateLimited(ip: string): boolean {
+  const now = Date.now();
+  const recent = (submissions.get(ip) ?? []).filter(
+    (t) => now - t < RATE_WINDOW_MS,
+  );
+  if (recent.length >= RATE_LIMIT) {
+    submissions.set(ip, recent);
+    return true;
+  }
+  recent.push(now);
+  submissions.set(ip, recent);
+  return false;
+}
 export async function POST(req: Request) {
   let body: Record<string, unknown>;
   try {
@@ -20,10 +49,22 @@ export async function POST(req: Request) {
   const topic = String(body.topic ?? "프로젝트 문의").trim().slice(0, 50);
   const message = String(body.message ?? "").trim().slice(0, 2000);
 
+  // Honeypot filled = bot. Pretend success, send nothing.
+  if (String(body.company ?? "").trim()) {
+    return NextResponse.json({ ok: true });
+  }
+
   if (!name || !email || !message || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
     return NextResponse.json(
       { error: "이름, 올바른 이메일, 내용을 모두 입력해 주세요." },
       { status: 400 },
+    );
+  }
+
+  if (rateLimited(clientIp(req))) {
+    return NextResponse.json(
+      { error: "문의가 너무 자주 전송됐습니다. 한 시간 뒤에 다시 시도해 주세요." },
+      { status: 429 },
     );
   }
 

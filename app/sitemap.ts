@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
+import { siteUrl } from "@/lib/site-url";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://your-site.vercel.app";
-  return [{ url: base, changeFrequency: "monthly", priority: 1 }];
+  return [{ url: siteUrl, changeFrequency: "monthly", priority: 1 }];
 }

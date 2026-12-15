@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://your-site.vercel.app";
+import { siteUrl } from "@/lib/site-url";
 
 // Main SEO keyword: "AI 웹 서비스 개발자"
 export const metadata: Metadata = {

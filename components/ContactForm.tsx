@@ -53,6 +53,13 @@ export default function ContactForm() {
         내용
         <textarea name="message" required maxLength={2000} rows={6} />
       </label>
+      {/* Honeypot: humans never see or fill this; bots that do are dropped. */}
+      <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", top: "auto", width: 1, height: 1, overflow: "hidden" }}>
+        <label>
+          회사
+          <input name="company" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
       <button type="submit" className="btn primary" disabled={status.kind === "sending"}>
         문의 보내기
       </button>
