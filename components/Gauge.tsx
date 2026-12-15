@@ -50,8 +50,11 @@ export default function Gauge({
       <svg viewBox="0 0 320 190" role="img">
         <path d="M30 170 A130 130 0 0 1 290 170" fill="none" stroke="#3a3f47" strokeWidth="26" />
         <path d="M30 170 A130 130 0 0 1 105 62" fill="none" stroke="#d93a2b" strokeWidth="26" />
-        <path d="M105 62 A130 130 0 0 1 215 62" fill="none" stroke="#ffc400" strokeWidth="26" />
+        <path d="M105 62 A130 130 0 0 1 215 62" fill="none" stroke="var(--caution)" strokeWidth="26" />
         <path d="M215 62 A130 130 0 0 1 290 170" fill="none" stroke="#3fae5a" strokeWidth="26" />
+        <text className="zone-label" x="52" y="120">⛔ 위험</text>
+        <text className="zone-label" x="138" y="34">⚠ 주의</text>
+        <text className="zone-label" x="232" y="120">✓ 양호</text>
         <line
           className="needle"
           x1="160"

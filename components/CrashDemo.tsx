@@ -87,6 +87,11 @@ export default function CrashDemo() {
                 className={`attack ${r.score < 45 ? "danger" : r.score < 65 ? "warn" : ""}`}
               >
                 <h3>{r.direction} 공격</h3>
+                <span
+                  className={`level ${r.score < 45 ? "danger" : r.score < 65 ? "warn" : "ok"}`}
+                >
+                  {r.score < 45 ? "⛔ 위험" : r.score < 65 ? "⚠ 주의" : "✓ 양호"}
+                </span>
                 <div className="score">
                   {r.score}
                   <small> / 100 안전도</small>
