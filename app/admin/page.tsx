@@ -186,16 +186,16 @@ export default function AdminPage() {
           ) : (
             <div className="admin-form">
               {field("이름", "name")}
-              {field("직함 (SEO 메인 키워드)", "role")}
-              {field("헤드라인", "headline")}
-              {area("보조 문장", "subheadline")}
-              {area("철학", "philosophy")}
+              {field("하는 일 (검색에 뜨는 말)", "role")}
+              {field("첫 문장", "headline")}
+              {area("첫 문장 아래 글", "subheadline")}
+              {area("생각", "philosophy")}
               {area("소개", "about")}
               {area("직접 만든 것 (한 줄에 하나)", "built")}
               {area("대표 프로젝트 · 문제", "featuredProblem")}
-              {area("대표 프로젝트 · 설계", "featuredDesign")}
-              {area("대표 프로젝트 · 구현", "featuredBuild")}
-              {area("대표 프로젝트 · 검증", "featuredVerify")}
+              {area("만든 것 · 생각", "featuredDesign")}
+              {area("만든 것 · 만든 방법", "featuredBuild")}
+              {area("만든 것 · 확인", "featuredVerify")}
 
               <h2>프로젝트 목록</h2>
               {content.projects.map((p, i) => (

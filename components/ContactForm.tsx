@@ -11,7 +11,7 @@ export default function ContactForm() {
     e.preventDefault();
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form).entries());
-    setStatus({ kind: "sending", message: "보내는 중입니다." });
+    setStatus({ kind: "sending", message: "보내는 중이에요." });
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -19,13 +19,13 @@ export default function ContactForm() {
         body: JSON.stringify(data),
       });
       const json = (await res.json().catch(() => ({}))) as { error?: string };
-      if (!res.ok) throw new Error(json.error ?? "전송에 실패했습니다.");
-      setStatus({ kind: "ok", message: "문의가 도착했습니다. 입력하신 이메일로 회신드리겠습니다." });
+      if (!res.ok) throw new Error(json.error ?? "못 보냈어요.");
+      setStatus({ kind: "ok", message: "잘 받았어요. 써주신 메일로 답할게요." });
       form.reset();
     } catch (err) {
       setStatus({
         kind: "error",
-        message: err instanceof Error ? err.message : "전송에 실패했습니다. 잠시 후 다시 시도해 주세요.",
+        message: err instanceof Error ? err.message : "못 보냈어요. 잠시 뒤에 다시 해보세요.",
       });
     }
   }
@@ -37,11 +37,11 @@ export default function ContactForm() {
         <input name="name" required maxLength={50} autoComplete="name" />
       </label>
       <label>
-        회신받을 이메일
+        답 받을 메일 주소
         <input name="email" type="email" required maxLength={100} autoComplete="email" />
       </label>
       <label>
-        문의 종류
+        어떤 문의인가요?
         <select name="topic" defaultValue="프로젝트 문의">
           <option>프로젝트 문의</option>
           <option>스킬자판기 · 크래시테스트</option>

@@ -58,16 +58,16 @@ export default function CrashDemo({ sampleSignal = 0 }: { sampleSignal?: number 
     <div className="rig" ref={rootRef}>
       <div className="sample-head">
         <div>
-          <strong>빈 입력창부터 보지 마세요.</strong>
-          <span>예시 계획의 결과부터 바로 보여드립니다.</span>
+          <strong>빈 칸부터 보지 마세요.</strong>
+          <span>예시 계획을 넣으면 어떻게 나오는지 바로 보여드릴게요.</span>
         </div>
         <button type="button" className="btn primary" onClick={showSample}>
           샘플 결과 보기
         </button>
       </div>
       <p className="demo-note">
-        샘플 체험입니다. 입력에 없는 내용은 지어내지 않고 ‘정보 없음’으로
-        표시해요.
+        예시 체험이에요. 쓴 내용에 없는 건 지어내지 않고 ‘정보 없음’이라고
+        말해요.
       </p>
 
       {report && (
@@ -78,9 +78,9 @@ export default function CrashDemo({ sampleSignal = 0 }: { sampleSignal?: number 
 
           {/* Questions before scores: a score is not a success probability. */}
           <article className="summary-card questions-first">
-            <span>다음에 확인할 질문</span>
+            <span>먼저 답할 질문</span>
             {insufficient && (
-              <strong>정보가 부족해요. 점수보다 이 질문에 먼저 답해 보세요.</strong>
+              <strong>쓴 내용이 적어요. 점수보다 이 질문에 먼저 답해 보세요.</strong>
             )}
             <ul className="question-list">
               {questions.map((q) => (
@@ -97,13 +97,13 @@ export default function CrashDemo({ sampleSignal = 0 }: { sampleSignal?: number 
                 score={total}
                 animate
                 title={`${total}점`}
-                caption={`종합 안전도 · ${scoredCount}/4 방향만 채점`}
+                caption={`종합 점수 · 네 쪽 중 ${scoredCount}쪽만 점수 매김`}
                 stamp="CRASH TEST"
               />
             ) : (
               <div className="gauge gauge-unknown">
-                <strong>채점 불가</strong>
-                <span>입력에서 판단할 근거를 찾지 못했어요.</span>
+                <strong>점수 없음</strong>
+                <span>쓴 내용만으로는 점수를 매길 수 없어요.</span>
               </div>
             )}
             <div className="summary-stack">
@@ -118,16 +118,16 @@ export default function CrashDemo({ sampleSignal = 0 }: { sampleSignal?: number 
                 <article className="summary-card danger">
                   <span>가장 큰 위험 1개</span>
                   <strong>
-                    아직 말할 수 없어요. 입력에 위험 신호가 없어서, 없는
+                    아직 말할 수 없어요. 쓴 내용에 위험한 점이 없어서, 없는
                     위험을 지어내지 않습니다.
                   </strong>
                 </article>
               )}
               <article className="summary-card next">
-                <span>점수 읽는 법</span>
+                <span>점수는 이렇게 보세요</span>
                 <strong>
-                  점수는 성공 확률이 아니에요. 입력에 언급된 것만 채점했고,
-                  나머지는 정보 없음입니다.
+                  점수는 성공할 확률이 아니에요. 쓴 내용에 있는 것만
+                  점수를 매겼고, 나머지는 정보 없음이에요.
                 </strong>
               </article>
             </div>
@@ -148,13 +148,13 @@ export default function CrashDemo({ sampleSignal = 0 }: { sampleSignal?: number 
                         : ""
                 }`}
               >
-                <h3>{r.direction} 공격</h3>
+                <h3>{r.direction} 쪽</h3>
                 {r.status === "unknown" ? (
                   <>
                     <span className="level unknown">？ 정보 없음</span>
                     <div className="score">
                       —
-                      <small> 채점 안 함</small>
+                      <small> 점수 안 매김</small>
                     </div>
                   </>
                 ) : (
@@ -170,7 +170,7 @@ export default function CrashDemo({ sampleSignal = 0 }: { sampleSignal?: number 
                     </span>
                     <div className="score">
                       {r.score}
-                      <small> / 100 안전도</small>
+                      <small> / 100점</small>
                     </div>
                   </>
                 )}
@@ -201,7 +201,7 @@ export default function CrashDemo({ sampleSignal = 0 }: { sampleSignal?: number 
             onClick={runMine}
             disabled={!plan.trim()}
           >
-            내 계획 검증
+            내 계획 확인하기
           </button>
         </div>
       </div>

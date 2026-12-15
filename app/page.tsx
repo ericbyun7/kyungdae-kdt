@@ -14,15 +14,15 @@ const faqJsonLd = {
       name: "AI 웹 서비스 개발자는 무슨 일을 하나요?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "AI를 붙인 웹 서비스를 기획부터 배포까지 만드는 일입니다. AI 기능이 실제 사용 흐름과 수익 구조 안에 들어가도록 설계합니다.",
+        text: "AI가 들어간 웹사이트를 처음부터 끝까지 만드는 일이에요.",
       },
     },
     {
       "@type": "Question",
-      name: "AI 크래시테스트 점수는 성공 확률인가요?",
+      name: "점수가 높으면 꼭 성공하나요?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "아닙니다. 평가 기준을 공개한 위험 진단이며, 계산 가능한 항목과 AI의 정성 판단을 구분해 표시합니다.",
+        text: "아니요. 위험한 곳이 얼마나 많은지 알려주는 숫자예요.",
       },
     },
   ],
@@ -34,7 +34,7 @@ const personJsonLd = {
   name: "마이키",
   jobTitle: "AI 웹 서비스 개발자",
   description:
-    "실행 전에 실패할 이유부터 찾는 AI 웹 서비스 개발자 마이키의 포트폴리오.",
+    "시작하기 전에 망할 이유부터 찾아주는 AI 웹사이트를 만드는 마이키예요.",
 };
 
 export default async function Page() {

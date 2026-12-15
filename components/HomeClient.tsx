@@ -7,34 +7,34 @@ import ContactForm from "./ContactForm";
 import Gauge from "./Gauge";
 
 const FACTS: [string, string][] = [
-  ["3", "OpenAI Academy 과정 수료"],
-  ["진행 중", "빅데이터 전문가 과정"],
-  ["1", "대표 프로젝트, 크래시테스트"],
+  ["3개", "마친 AI 수업"],
+  ["듣는 중", "빅데이터 과정"],
+  ["1개", "대표로 만든 것"],
 ];
 
 
 const STACK: [string, string][] = [
-  ["Next.js", "화면과 SEO"],
-  ["Supabase", "데이터와 로그인"],
-  ["Nodemailer", "문의 메일 수신"],
-  ["AI 에이전트", "역할 나눈 토론 검증"],
-  ["자동화", "생성부터 발행까지"],
+  ["Next.js", "화면 만들기"],
+  ["Supabase", "자료 저장"],
+  ["Nodemailer", "문의 메일 받기"],
+  ["AI", "네 쪽에서 따져보기"],
+  ["자동화", "반복 일 줄이기"],
 ];
 
 const FAQ: [string, string][] = [
   [
     "AI 웹 서비스 개발자는 무슨 일을 하나요?",
-    "AI를 붙인 웹 서비스를 기획부터 배포까지 만듭니다.",
+    "AI가 들어간 웹사이트를 처음부터 끝까지 만들어요.",
   ],
   [
-    "크래시테스트 점수는 성공 확률인가요?",
-    "아니요. 기준을 공개한 위험 진단입니다.",
+    "점수가 높으면 꼭 성공하나요?",
+    "아니요. 위험한 곳이 얼마나 많은지 알려주는 숫자예요.",
   ],
   [
-    "스킬자판기는 어떻게 돈을 버나요?",
-    "구독이 아니라 1회 실행 단위로 판매합니다.",
+    "스킬자판기는 어떻게 돈을 내나요?",
+    "매달 내는 게 아니에요. 한 번 쓸 때마다 조금씩 내요.",
   ],
-  ["문의는 어떻게 하나요?", "아래 폼으로 보내면 이메일로 답합니다."],
+  ["문의는 어떻게 하나요?", "아래 칸에 써서 보내면 메일로 답해요."],
 ];
 
 
@@ -47,14 +47,14 @@ function Icon({ d }: { d: string }) {
 }
 
 const FLOW: [string, string, string][] = [
-  ["M10 8h28v32H10z M16 17h16 M16 25h16 M16 33h9", "계획 입력", "한두 문장"],
-  ["M24 6v10 M10 14l8 7 M38 14l-8 7 M24 24l-9 18 M24 24l9 18 M15 42h18", "네 방향 공격", "재무·시장·법률·운영"],
-  ["M10 12h28v24H10z M17 24l5 5 9-11", "판정과 질문", "먼저 답할 것"],
+  ["M10 8h28v32H10z M16 17h16 M16 25h16 M16 33h9", "계획 쓰기", "한두 문장"],
+  ["M24 6v10 M10 14l8 7 M38 14l-8 7 M24 24l-9 18 M24 24l9 18 M15 42h18", "네 쪽에서 따지기", "돈·손님·법·운영"],
+  ["M10 12h28v24H10z M17 24l5 5 9-11", "질문과 점수", "먼저 답할 것"],
 ];
 
 function CrashFlow() {
   return (
-    <div className="flow" aria-label="크래시테스트 작동 방식">
+    <div className="flow" aria-label="예시가 돌아가는 순서">
       {FLOW.map(([d, title, cap], i) => (
         <div className="flow-wrap" key={title}>
           <article className="flow-step">
@@ -88,9 +88,9 @@ export default function HomeClient({
 
   const steps: [string, string, string][] = [
     ["1", "문제", content.featuredProblem],
-    ["2", "설계", content.featuredDesign],
-    ["3", "구현", content.featuredBuild],
-    ["4", "검증", content.featuredVerify],
+    ["2", "생각", content.featuredDesign],
+    ["3", "만든 것", content.featuredBuild],
+    ["4", "확인", content.featuredVerify],
   ];
 
   return (
@@ -127,7 +127,7 @@ export default function HomeClient({
               </a>
             </div>
           </div>
-          <Gauge score={73} title="실행 전 검증" caption="재무 · 시장 · 법률 · 운영" stamp="CRASH TEST" />
+          <Gauge score={73} title="시작 전 점검" caption="돈 · 손님 · 법 · 운영" stamp="CRASH TEST" />
         </div>
         <div className="stripe" aria-hidden="true" />
       </header>
@@ -155,7 +155,7 @@ export default function HomeClient({
         <section id="demo">
           <div className="wrap">
             <p className="kicker">샘플 체험</p>
-            <h2>예시 결과부터 보세요.</h2>
+            <h2>예시부터 보세요.</h2>
             <CrashFlow />
             <CrashDemo sampleSignal={sampleSignal} />
           </div>
@@ -163,9 +163,9 @@ export default function HomeClient({
 
         <section id="project">
           <div className="wrap">
-            <p className="kicker">대표작</p>
-            <h2>소개를 증명하는 대표작, 스킬자판기</h2>
-            <p className="lead">실행 전에 실패할 이유를 찾는다는 말을, 이 서비스로 증명합니다.</p>
+            <p className="kicker">만든 것</p>
+            <h2>제가 만든 것, 스킬자판기</h2>
+            <p className="lead">말로만 하지 않고, 직접 만든 걸로 보여드릴게요.</p>
             <ul className="built-list">
               {content.built.split("\n").filter(Boolean).map((line) => (
                 <li key={line}>{line}</li>
@@ -195,25 +195,24 @@ export default function HomeClient({
         <section className="alt" id="ecosystem">
           <div className="wrap">
             <p className="kicker">블로그 × 채널</p>
-            <h2>블로그 3개, 채널 4개.</h2>
-            <p className="lead">연결된 것만 강조합니다. 나머지는 준비 중입니다.</p>
+            <h2>블로그 3개와 채널 4개도 준비 중이에요.</h2>
+            <p className="lead">지금 되는 것만 표시했어요. 나머지는 아직 준비 중이에요.</p>
             <p className="eco-line">
-              랜딩 <b>연결됨</b> · 블로그 3개(AI 사용설명서·실패연구소·소비의 기술) <span className="badge">준비 중</span> · 채널 4개(네이버·인스타·스레드·유튜브) <span className="badge">준비 중</span> · 스킬자판기 <span className="badge">준비 중</span>
+              이 사이트 <b>되는 중</b> · 블로그 3개(AI 사용설명서·실패연구소·소비의 기술) <span className="badge">준비 중</span> · 채널 4개(네이버·인스타·스레드·유튜브) <span className="badge">준비 중</span> · 스킬자판기 <span className="badge">준비 중</span>
             </p>
           </div>
         </section>
 
         <section id="stack">
           <div className="wrap">
-            <p className="kicker">직접 내린 결정</p>
-            <h2>점수보다 질문을 먼저 보여주기로 했다.</h2>
+            <p className="kicker">제가 정한 것</p>
+            <h2>점수보다 질문을 먼저 보여줘요.</h2>
             <p className="lead">
-              점수를 성공 확률로 오해하면 검증이 아니라 위안이 됩니다. 그래서
-              크래시테스트는 다음에 확인할 질문을 먼저 보여주고, 입력에 없는
-              내용은 ‘정보 없음’이라고 말합니다. 모르는 건 모른다고 말하는 게
-              이 서비스의 핵심입니다.
+              점수만 보면 성공할 것처럼 착각하기 쉬워요. 그래서 먼저
+              답해야 할 질문을 보여줘요. 쓴 내용에 없는 건 ‘정보 없음’이라고
+              솔직히 말해요. 모르는 건 모른다고 말하는 게 제일 중요해요.
             </p>
-            <p className="stack-chips" aria-label="쓰는 기술">
+            <p className="stack-chips" aria-label="쓰는 도구">
               {STACK.map(([tech, why]) => (
                 <span className="chip" key={tech}>
                   <b>{tech}</b> {why}
@@ -239,8 +238,8 @@ export default function HomeClient({
         <section id="contact">
           <div className="wrap">
             <p className="kicker">문의</p>
-            <h2>Contact me</h2>
-            <p className="lead">문의는 이메일로 도착합니다.</p>
+            <h2>문의하기</h2>
+            <p className="lead">써서 보내면 제 메일로 와요.</p>
             <ContactForm />
           </div>
         </section>
