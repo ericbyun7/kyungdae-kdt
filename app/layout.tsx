@@ -25,11 +25,27 @@ export const metadata: Metadata = {
     siteName: "마이키 소개",
     locale: "ko_KR",
     type: "website",
+    images: [
+      {
+        url: "/opengraph-image.png",
+        width: 1200,
+        height: 630,
+        alt: "시작하기 전에 망할 이유부터 찾아주는 AI 웹사이트를 만드는 마이키. 점수 그림.",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "마이키 | AI 웹 서비스 개발자",
     description: "시작하기 전에 망할 이유부터 찾아주는 AI 웹사이트를 만드는 마이키예요.",
+    images: [
+      {
+        url: "/twitter-image.png",
+        width: 1200,
+        height: 630,
+        alt: "시작하기 전에 망할 이유부터 찾아주는 AI 웹사이트를 만드는 마이키. 점수 그림.",
+      },
+    ],
   },
   robots: { index: true, follow: true },
 };
