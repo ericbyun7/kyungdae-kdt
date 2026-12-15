@@ -18,7 +18,7 @@ export default function CrashDemo() {
 
   return (
     <div className="rig">
-      <label htmlFor="plan">검증할 계획을 한두 문장으로 적어 보세요</label>
+      <label htmlFor="plan">검증할 계획을 적어 보세요</label>
       <textarea
         id="plan"
         value={plan}
@@ -35,9 +35,7 @@ export default function CrashDemo() {
         </button>
       </div>
       <p className="demo-note">
-        이 체험은 랜딩페이지용 데모입니다. 실제 AI 모델을 호출하지 않는 규칙 기반
-        축소판이며, 점수는 예시입니다. 정식 AI 크래시테스트는 반대회의 엔진으로
-        근거와 함께 분석합니다.
+데모입니다. 점수는 예시예요.
       </p>
 
       {results && total !== null && (

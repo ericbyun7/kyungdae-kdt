@@ -26,7 +26,7 @@ const faqJsonLd = {
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "변변도혜",
+  name: "마이키",
   jobTitle: "AI 웹 서비스 개발자",
   description: "아이디어를 설계하고, 작동하는 서비스로 만드는 AI 웹 서비스 개발자.",
 };
