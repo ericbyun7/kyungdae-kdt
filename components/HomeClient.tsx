@@ -12,13 +12,6 @@ const FACTS: [string, string][] = [
   ["1", "대표 프로젝트, 크래시테스트"],
 ];
 
-// href가 있는 것만 실제로 연결된 것. 나머지는 준비 중으로 표시한다.
-const ECOSYSTEM: { no: string; title: string; desc: string; href: string | null }[] = [
-  { no: "01", title: "AI 사용설명서", desc: "AI, 실제로 써먹는 법", href: null },
-  { no: "02", title: "실패연구소", desc: "실패 사례 해부", href: null },
-  { no: "03", title: "소비의 기술", desc: "돈 새는 결정 막기", href: null },
-  { no: "04", title: "채널 4개", desc: "네이버 · 인스타 · 스레드 · 유튜브", href: null },
-];
 
 const STACK: [string, string][] = [
   ["Next.js", "화면과 SEO"],
@@ -76,27 +69,6 @@ function CrashFlow() {
   );
 }
 
-function EcosystemDiagram() {
-  const nodes: [string, string][] = [
-    ["랜딩", "이 페이지 · 연결됨"],
-    ["블로그 3", "준비 중"],
-    ["채널 4", "준비 중"],
-    ["스킬자판기", "준비 중"],
-  ];
-  return (
-    <div className="flow" aria-label="프로젝트 구조도">
-      {nodes.map(([title, cap], i) => (
-        <div className="flow-wrap" key={title}>
-          <article className={`flow-step ${i === 0 ? "highlight" : "pending"}`}>
-            <strong className="node-title">{title}</strong>
-            <span>{cap}</span>
-          </article>
-          {i < nodes.length - 1 && <span className="flow-arrow" aria-hidden="true">→</span>}
-        </div>
-      ))}
-    </div>
-  );
-}
 
 export default function HomeClient({
   initialContent,
@@ -106,6 +78,7 @@ export default function HomeClient({
   serverStored: boolean;
 }) {
   const [content, setContent] = useState<SiteContent>(initialContent);
+  const [sampleSignal, setSampleSignal] = useState(0);
 
   useEffect(() => {
     // Server content (Supabase) wins for every visitor. localStorage is
@@ -142,9 +115,13 @@ export default function HomeClient({
             <h1>{content.headline}</h1>
             <p className="sub">{content.subheadline}</p>
             <div className="buttons">
-              <a className="btn primary" href="#demo">
+              <button
+                type="button"
+                className="btn primary"
+                onClick={() => setSampleSignal((n) => n + 1)}
+              >
                 샘플 결과 보기
-              </a>
+              </button>
               <a className="btn ghost" href="#about">
                 마이키 소개
               </a>
@@ -180,7 +157,7 @@ export default function HomeClient({
             <p className="kicker">샘플 체험</p>
             <h2>예시 결과부터 보세요.</h2>
             <CrashFlow />
-            <CrashDemo />
+            <CrashDemo sampleSignal={sampleSignal} />
           </div>
         </section>
 
@@ -220,34 +197,29 @@ export default function HomeClient({
             <p className="kicker">블로그 × 채널</p>
             <h2>블로그 3개, 채널 4개.</h2>
             <p className="lead">연결된 것만 강조합니다. 나머지는 준비 중입니다.</p>
-            <EcosystemDiagram />
-            <div className="cards">
-              {ECOSYSTEM.map((item) => (
-                <article className={`card eco ${item.href ? "" : "pending"}`} key={item.no}>
-                  <div className="no">{item.no}</div>
-                  <h3>
-                    {item.href ? <a href={item.href}>{item.title}</a> : item.title}
-                    {!item.href && <span className="badge">준비 중</span>}
-                  </h3>
-                  <p>{item.desc}</p>
-                </article>
-              ))}
-            </div>
+            <p className="eco-line">
+              랜딩 <b>연결됨</b> · 블로그 3개(AI 사용설명서·실패연구소·소비의 기술) <span className="badge">준비 중</span> · 채널 4개(네이버·인스타·스레드·유튜브) <span className="badge">준비 중</span> · 스킬자판기 <span className="badge">준비 중</span>
+            </p>
           </div>
         </section>
 
         <section id="stack">
           <div className="wrap">
-            <p className="kicker">기술</p>
-            <h2>쓰는 기술, 쓰는 이유.</h2>
-            <div className="stack-grid">
+            <p className="kicker">직접 내린 결정</p>
+            <h2>점수보다 질문을 먼저 보여주기로 했다.</h2>
+            <p className="lead">
+              점수를 성공 확률로 오해하면 검증이 아니라 위안이 됩니다. 그래서
+              크래시테스트는 다음에 확인할 질문을 먼저 보여주고, 입력에 없는
+              내용은 ‘정보 없음’이라고 말합니다. 모르는 건 모른다고 말하는 게
+              이 서비스의 핵심입니다.
+            </p>
+            <p className="stack-chips" aria-label="쓰는 기술">
               {STACK.map(([tech, why]) => (
-                <article className="stack-item" key={tech}>
-                  <strong>{tech}</strong>
-                  <span>{why}</span>
-                </article>
+                <span className="chip" key={tech}>
+                  <b>{tech}</b> {why}
+                </span>
               ))}
-            </div>
+            </p>
           </div>
         </section>
 

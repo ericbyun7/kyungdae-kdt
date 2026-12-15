@@ -640,3 +640,17 @@ section.alt .flow-step { background: var(--paper); }
 .level.warn { color: var(--caution); }
 .level.ok { color: #2e7d46; }
 .gauge .zone-label { font-size: 15px; font-weight: 700; fill: #cfd4da; }
+
+/* Honest demo: questions first, 정보 없음 cards, decision case */
+.questions-first { margin: 0 0 16px; border-top-color: var(--brand-yellow); animation: pop-in .45s ease-out both; }
+.question-list { margin: 4px 0 0; padding-left: 1.1em; display: grid; gap: 6px; font-size: 1.05rem; }
+.attack.unknown { border-top-color: #8a929c; opacity: .85; }
+.level.unknown { color: var(--muted); }
+.gauge-unknown { display: grid; align-content: center; gap: 6px; color: #f2f3f5; }
+.gauge-unknown strong { font-size: 1.8rem; }
+.gauge-unknown span { color: #aab1ba; }
+.eco-line { font-size: 1.15rem; line-height: 2; max-width: 46em; }
+.stack-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; color: var(--muted); }
+.chip b { color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .questions-first { animation: none; } }

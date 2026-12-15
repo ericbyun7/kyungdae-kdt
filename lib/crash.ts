@@ -1,90 +1,164 @@
 /**
  * Mini crash-test demo analysis.
  *
- * This is a client-side, rule-based DEMO for the landing page only.
- * It is not the real AI 크래시테스트 engine: no AI model is called and
- * the scores are illustrative. The UI labels it as a demo.
+ * Client-side, rule-based DEMO only — no AI model is called.
+ * Honesty rule: a direction is only scored when the input actually
+ * mentions something about it. Missing areas are "정보 없음" with a
+ * question to check, never invented praise or invented facts.
  */
+
+export type DirectionStatus = "risk" | "mentioned" | "unknown";
 
 export type AttackResult = {
   direction: "재무" | "시장" | "법률" | "운영";
-  score: number; // 0-100, higher = safer
+  status: DirectionStatus;
+  /** 0-100, higher = safer. null when the input says nothing (정보 없음). */
+  score: number | null;
+  /** Words actually found in the input for this direction. */
+  signals: string[];
   finding: string;
   question: string;
+};
+
+export type CrashReport = {
+  results: AttackResult[];
+  /** Average of scored directions only; null when nothing could be scored. */
+  total: number | null;
+  scoredCount: number;
+  /** Lowest-scored direction with real signals; null if none. */
+  biggestRisk: AttackResult | null;
+  /** True when too little is known to judge (short/vague input). */
+  insufficient: boolean;
+  /** Questions to check next, unknown areas first. */
+  questions: { direction: AttackResult["direction"]; question: string }[];
 };
 
 const MAX_INPUT = 500;
 
 type Rule = {
   direction: AttackResult["direction"];
-  base: number;
   riskWords: string[];
   safeWords: string[];
-  riskFinding: string;
-  safeFinding: string;
+  /** What to look for, named in the 정보 없음 message. */
+  topic: string;
+  riskFinding: (signals: string[]) => string;
+  mentionedFinding: (signals: string[]) => string;
   question: string;
 };
+
+const quote = (signals: string[]) =>
+  signals.map((s) => `‘${s}’`).join(", ");
 
 const RULES: Rule[] = [
   {
     direction: "재무",
-    base: 55,
-    riskWords: ["대출", "빚", "전재산", "보증금", "월세", "고정비", "인테리어", "장비"],
-    safeWords: ["예산", "손익분기", "현금흐름", "예비비", "단계별", "테스트"],
-    riskFinding: "초기 고정비와 자금 회수 계획이 약하면, 매출이 늦어지는 순간 현금이 먼저 마릅니다.",
-    safeFinding: "자금 계획을 단계로 나눈 점은 좋습니다. 그래도 매출이 3개월 늦어지는 경우를 계산해 보세요.",
+    riskWords: ["대출", "빚", "전재산", "보증금", "월세", "고정비", "인테리어", "장비", "무료"],
+    safeWords: ["예산", "손익분기", "현금흐름", "예비비", "단계별", "유료", "구독", "수익"],
+    topic: "돈이 들어오고 나가는 계획",
+    riskFinding: (s) =>
+      `입력에 ${quote(s)} 표현이 있어요. 매출이 늦어져도 버틸 현금이 있는지부터 확인하세요.`,
+    mentionedFinding: (s) =>
+      `입력에 ${quote(s)} 언급이 있어요. 그 숫자가 매출 0인 달에도 버티는지 확인하세요.`,
     question: "매출이 0인 상태로 몇 개월을 버틸 수 있습니까?",
   },
   {
     direction: "시장",
-    base: 52,
     riskWords: ["무인", "유행", "핫한", "누구나", "대박", "경쟁자 없"],
-    safeWords: ["고객", "수요", "사전예약", "인터뷰", "타깃", "차별"],
-    riskFinding: "고객이 누구인지, 왜 지금 사야 하는지가 흐리면 좋은 제품도 팔리지 않습니다.",
-    safeFinding: "고객을 특정한 점은 좋습니다. 그 고객이 이미 돈을 쓰고 있는 대안이 무엇인지 확인하세요.",
+    safeWords: ["고객", "수요", "사전예약", "인터뷰", "타깃", "차별", "사용자"],
+    topic: "누가 왜 사는지",
+    riskFinding: (s) =>
+      `입력에 ${quote(s)} 표현이 있어요. 고객이 누구인지, 왜 지금 사야 하는지가 먼저 필요합니다.`,
+    mentionedFinding: (s) =>
+      `입력에 ${quote(s)} 언급이 있어요. 그 고객이 이미 돈을 쓰고 있는 대안이 무엇인지 확인하세요.`,
     question: "첫 고객 10명은 누구이고, 어디서 만납니까?",
   },
   {
     direction: "법률",
-    base: 60,
     riskWords: ["계약", "동업", "지분", "개인정보", "환불", "광고", "상표"],
     safeWords: ["계약서", "허가", "신고", "약관", "검토"],
-    riskFinding: "계약·허가·환불 조건을 실행 뒤에 확인하면, 되돌리는 비용이 실행 비용보다 커집니다.",
-    safeFinding: "법적 검토를 계획에 넣은 점은 좋습니다. 서명 전에 해지 조건부터 읽으세요.",
+    topic: "계약·허가·약관",
+    riskFinding: (s) =>
+      `입력에 ${quote(s)} 표현이 있어요. 실행 뒤에 조건을 확인하면 되돌리는 비용이 더 커집니다.`,
+    mentionedFinding: (s) =>
+      `입력에 ${quote(s)} 언급이 있어요. 서명 전에 해지 조건부터 읽으세요.`,
     question: "이 계획을 멈춰야 할 때, 계약상 무엇이 발목을 잡습니까?",
   },
   {
     direction: "운영",
-    base: 54,
     riskWords: ["혼자", "24시간", "매일", "수작업", "전화", "배달"],
-    safeWords: ["자동화", "매뉴얼", "대체", "백업", "시스템"],
-    riskFinding: "운영이 한 사람의 시간에 묶이면, 아픈 날 하루가 전체 중단이 됩니다.",
-    safeFinding: "자동화와 대체 수단을 생각한 점은 좋습니다. 가장 자주 반복되는 일부터 시스템으로 옮기세요.",
+    safeWords: ["자동화", "매뉴얼", "대체", "백업", "시스템", "팀"],
+    topic: "누가 어떻게 운영하는지",
+    riskFinding: (s) =>
+      `입력에 ${quote(s)} 표현이 있어요. 운영이 한 사람의 시간에 묶이면 아픈 날 하루가 전체 중단이 됩니다.`,
+    mentionedFinding: (s) =>
+      `입력에 ${quote(s)} 언급이 있어요. 가장 자주 반복되는 일부터 시스템으로 옮기세요.`,
     question: "당신이 일주일 쉬면 무엇이 멈춥니까?",
   },
 ];
 
-function countHits(text: string, words: string[]): number {
-  return words.reduce((sum, w) => sum + (text.includes(w) ? 1 : 0), 0);
+function hits(text: string, words: string[]): string[] {
+  return words.filter((w) => text.includes(w));
 }
 
-export function runCrashTest(plan: string): AttackResult[] {
-  const text = plan.slice(0, MAX_INPUT);
-  return RULES.map((rule) => {
-    const risk = countHits(text, rule.riskWords);
-    const safe = countHits(text, rule.safeWords);
-    const detail = Math.min(text.length / 25, 10); // longer, specific plans score a bit higher
+export function runCrashTest(plan: string): CrashReport {
+  const text = plan.slice(0, MAX_INPUT).trim();
+  const results: AttackResult[] = RULES.map((rule) => {
+    const risk = hits(text, rule.riskWords);
+    const safe = hits(text, rule.safeWords);
+    const signals = [...risk, ...safe];
+    if (signals.length === 0) {
+      return {
+        direction: rule.direction,
+        status: "unknown",
+        score: null,
+        signals: [],
+        finding: `정보 없음 — 입력에서 ${rule.topic} 언급을 찾지 못했어요. 모르는 건 모른다고 표시합니다.`,
+        question: rule.question,
+      };
+    }
     const score = Math.max(
       8,
-      Math.min(94, Math.round(rule.base + detail + safe * 9 - risk * 11)),
+      Math.min(94, Math.round(58 + safe.length * 9 - risk.length * 13)),
     );
+    const isRisk = risk.length > 0 && score < 58;
     return {
       direction: rule.direction,
+      status: isRisk ? "risk" : "mentioned",
       score,
-      finding: risk > safe ? rule.riskFinding : rule.safeFinding,
+      signals,
+      finding: isRisk
+        ? rule.riskFinding(risk)
+        : rule.mentionedFinding(signals),
       question: rule.question,
     };
   });
+
+  const scored = results.filter((r) => r.score !== null);
+  const total =
+    scored.length > 0
+      ? Math.round(
+          scored.reduce((s, r) => s + (r.score ?? 0), 0) / scored.length,
+        )
+      : null;
+  const biggestRisk =
+    scored.length > 0
+      ? [...scored].sort((a, b) => (a.score ?? 0) - (b.score ?? 0))[0]
+      : null;
+  // Too little known to judge: almost nothing mentioned, or very short.
+  const insufficient = scored.length <= 1 || text.length < 15;
+  const questions = [
+    ...results.filter((r) => r.status === "unknown"),
+    ...results.filter((r) => r.status !== "unknown"),
+  ].map((r) => ({ direction: r.direction, question: r.question }));
+
+  return {
+    results,
+    total,
+    scoredCount: scored.length,
+    biggestRisk: insufficient && scored.length === 0 ? null : biggestRisk,
+    insufficient,
+    questions,
+  };
 }
 
 export const DEMO_MAX_INPUT = MAX_INPUT;

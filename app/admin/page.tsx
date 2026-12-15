@@ -134,7 +134,9 @@ export default function AdminPage() {
     </label>
   );
 
-  const needsLogin = state?.authRequired && !state.authenticated;
+  // Edit UI only after login. Before the password env is configured,
+  // nobody is authenticated, so only the login form ever shows.
+  const needsLogin = !state?.authenticated;
 
   return (
     <main>
@@ -151,9 +153,17 @@ export default function AdminPage() {
             </p>
           )}
 
-          {needsLogin ? (
+          {!state ? (
+            <p className="lead">확인 중…</p>
+          ) : needsLogin ? (
             <div className="admin-form">
               <p className="lead">관리자 비밀번호를 입력하세요.</p>
+              {state && !state.authRequired && (
+                <p className="form-status error">
+                  ADMIN_PASSWORD가 아직 설정되지 않아 로그인할 수 없습니다.
+                  설정 전까지 편집 화면은 열리지 않습니다.
+                </p>
+              )}
               <label>
                 비밀번호
                 <input
