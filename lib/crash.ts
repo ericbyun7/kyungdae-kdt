@@ -154,14 +154,15 @@ export function runCrashTest(plan: string): CrashReport {
         };
       }
       if (audience.length > 0 && !hasReason && signals.length === 0) {
-        const who = freeNoRevenue ? "이용자" : "고객";
         return {
           direction: rule.direction,
           status: "unknown",
           score: null,
           signals: audience,
           finding: `대상: ${audience[0]} / 왜 쓰거나 결제할지: 정보 없음. 대상은 적혀 있지만, 그 사람들이 왜 쓰거나 결제할지는 입력에 없어요.`,
-          question: `${audience[0]}이(가) 왜 쓰거나 결제할까요? 첫 ${who} 10명은 어디서 만나나요?`,
+          question: freeNoRevenue
+            ? `${audience[0]}은 왜 이 앱을 쓸까요?`
+            : `${audience[0]}은 왜 이 앱에 돈을 낼까요?`,
         };
       }
     }
