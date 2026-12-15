@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { loadContent, type SiteContent } from "@/lib/content";
 import CrashDemo from "./CrashDemo";
 import ContactForm from "./ContactForm";
+import Gauge from "./Gauge";
 
 const FACTS: [string, string][] = [
   ["3", "OpenAI Academy 과정 수료"],
@@ -97,26 +98,6 @@ function EcosystemDiagram() {
   );
 }
 
-function Gauge() {
-  return (
-    <div className="gauge" aria-hidden="true">
-      <svg viewBox="0 0 320 190" role="img">
-        <path d="M30 170 A130 130 0 0 1 290 170" fill="none" stroke="#3a3f47" strokeWidth="26" />
-        <path d="M30 170 A130 130 0 0 1 105 62" fill="none" stroke="#d93a2b" strokeWidth="26" />
-        <path d="M105 62 A130 130 0 0 1 215 62" fill="none" stroke="#ffc400" strokeWidth="26" />
-        <path d="M215 62 A130 130 0 0 1 290 170" fill="none" stroke="#3fae5a" strokeWidth="26" />
-        <line x1="160" y1="170" x2="228" y2="92" stroke="#f2f3f5" strokeWidth="7" strokeLinecap="round" />
-        <circle cx="160" cy="170" r="14" fill="#f2f3f5" />
-      </svg>
-      <div className="gauge-label">
-        <strong>실행 전 검증</strong>
-        <span>재무 · 시장 · 법률 · 운영</span>
-      </div>
-      <span className="hero-stamp">CRASH TEST</span>
-    </div>
-  );
-}
-
 export default function HomeClient({
   initialContent,
   serverStored,
@@ -169,7 +150,7 @@ export default function HomeClient({
               </a>
             </div>
           </div>
-          <Gauge />
+          <Gauge score={73} title="실행 전 검증" caption="재무 · 시장 · 법률 · 운영" stamp="CRASH TEST" />
         </div>
         <div className="stripe" aria-hidden="true" />
       </header>

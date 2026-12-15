@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { runCrashTest, DEMO_MAX_INPUT, type AttackResult } from "@/lib/crash";
+import Gauge from "./Gauge";
 
 const SAMPLE_PLAN =
   "대출을 받아 무인 카페를 열고, 혼자 운영하면서 월세와 고정비를 감당할 계획입니다.";
@@ -10,16 +11,20 @@ export default function CrashDemo() {
   const [plan, setPlan] = useState("");
   const [results, setResults] = useState<AttackResult[] | null>(null);
   const [shownPlan, setShownPlan] = useState("");
+  // Bumping runId remounts the result so the needle sweep replays every run.
+  const [runId, setRunId] = useState(0);
 
   const showSample = () => {
     setShownPlan(SAMPLE_PLAN);
     setResults(runCrashTest(SAMPLE_PLAN));
+    setRunId((n) => n + 1);
   };
 
   const runMine = () => {
     if (!plan.trim()) return;
     setShownPlan(plan.trim());
     setResults(runCrashTest(plan));
+    setRunId((n) => n + 1);
   };
 
   const total = results
@@ -45,19 +50,28 @@ export default function CrashDemo() {
       </p>
 
       {results && total !== null && worst && (
-        <>
+        <div className="result" key={runId}>
           <p className="sample-plan">예시 계획: “{shownPlan}”</p>
-          <div className="summary-grid">
-            <article className="summary-card danger">
-              <span>가장 큰 위험 1개</span>
-              <strong>
-                {worst.direction} — {worst.finding}
-              </strong>
-            </article>
-            <article className="summary-card">
-              <span>다음에 확인할 일 1개</span>
-              <strong>{worst.question}</strong>
-            </article>
+          <div className="result-top">
+            <Gauge
+              score={total}
+              animate
+              title={`${total}점`}
+              caption="종합 안전도"
+              stamp="CRASH TEST"
+            />
+            <div className="summary-stack">
+              <article className="summary-card danger">
+                <span>가장 큰 위험 1개</span>
+                <strong>
+                  {worst.direction} — {worst.finding}
+                </strong>
+              </article>
+              <article className="summary-card next">
+                <span>다음에 확인할 일 1개</span>
+                <strong>{worst.question}</strong>
+              </article>
+            </div>
           </div>
           <p className="verdict">
             종합 안전도 {total}점
@@ -66,9 +80,10 @@ export default function CrashDemo() {
             </span>
           </p>
           <div className="attacks">
-            {results.map((r) => (
+            {results.map((r, i) => (
               <article
                 key={r.direction}
+                style={{ animationDelay: `${0.45 + i * 0.08}s` }}
                 className={`attack ${r.score < 45 ? "danger" : r.score < 65 ? "warn" : ""}`}
               >
                 <h3>{r.direction} 공격</h3>
@@ -81,7 +96,7 @@ export default function CrashDemo() {
               </article>
             ))}
           </div>
-        </>
+        </div>
       )}
 
       <div className="custom-plan">
