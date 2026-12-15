@@ -100,8 +100,16 @@ function hits(text: string, words: string[]): string[] {
   return words.filter((w) => text.includes(w));
 }
 
+const REVENUE_WORDS = ["유료", "구독", "수익", "매출", "판매", "가격", "결제"];
+
+/** Free plan with no revenue mentioned: ask about time/cost burden, not runway. */
+function isFreeNoRevenue(text: string): boolean {
+  return text.includes("무료") && !REVENUE_WORDS.some((w) => text.includes(w));
+}
+
 export function runCrashTest(plan: string): CrashReport {
   const text = plan.slice(0, MAX_INPUT).trim();
+  const freeNoRevenue = isFreeNoRevenue(text);
   const results: AttackResult[] = RULES.map((rule) => {
     const risk = hits(text, rule.riskWords);
     const safe = hits(text, rule.safeWords);
@@ -121,15 +129,20 @@ export function runCrashTest(plan: string): CrashReport {
       Math.min(94, Math.round(58 + safe.length * 9 - risk.length * 13)),
     );
     const isRisk = risk.length > 0 && score < 58;
+    const adaptFree = rule.direction === "재무" && freeNoRevenue;
     return {
       direction: rule.direction,
       status: isRisk ? "risk" : "mentioned",
       score,
       signals,
-      finding: isRisk
-        ? rule.riskFinding(risk)
-        : rule.mentionedFinding(signals),
-      question: rule.question,
+      finding: adaptFree
+        ? `입력에 ${quote(signals)} 표현이 있어요. 수익이 없는 계획이라, 운영에 드는 시간과 비용을 누가 감당하는지가 먼저입니다.`
+        : isRisk
+          ? rule.riskFinding(risk)
+          : rule.mentionedFinding(signals),
+      question: adaptFree
+        ? "이용자가 없어도 운영에 드는 시간과 비용을 감당할 수 있나요?"
+        : rule.question,
     };
   });
 
