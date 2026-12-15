@@ -3,43 +3,68 @@
 import { useState } from "react";
 import { runCrashTest, DEMO_MAX_INPUT, type AttackResult } from "@/lib/crash";
 
+const SAMPLE_PLAN =
+  "대출을 받아 무인 카페를 열고, 혼자 운영하면서 월세와 고정비를 감당할 계획입니다.";
+
 export default function CrashDemo() {
   const [plan, setPlan] = useState("");
   const [results, setResults] = useState<AttackResult[] | null>(null);
+  const [shownPlan, setShownPlan] = useState("");
 
-  const run = () => {
+  const showSample = () => {
+    setShownPlan(SAMPLE_PLAN);
+    setResults(runCrashTest(SAMPLE_PLAN));
+  };
+
+  const runMine = () => {
     if (!plan.trim()) return;
+    setShownPlan(plan.trim());
     setResults(runCrashTest(plan));
   };
 
   const total = results
     ? Math.round(results.reduce((s, r) => s + r.score, 0) / results.length)
     : null;
+  const worst = results
+    ? [...results].sort((a, b) => a.score - b.score)[0]
+    : null;
 
   return (
     <div className="rig">
-      <label htmlFor="plan">검증할 계획을 적어 보세요</label>
-      <textarea
-        id="plan"
-        value={plan}
-        maxLength={DEMO_MAX_INPUT}
-        onChange={(e) => setPlan(e.target.value)}
-        placeholder="예: 대출을 받아 무인 카페를 열고, 혼자 운영하면서 월세와 고정비를 감당할 계획입니다."
-      />
-      <div className="meta">
-        <span>
-          {plan.length} / {DEMO_MAX_INPUT}자
-        </span>
-        <button type="button" className="btn primary" onClick={run} disabled={!plan.trim()}>
-          크래시테스트 실행
+      <div className="sample-head">
+        <div>
+          <strong>빈 입력창부터 보지 마세요.</strong>
+          <span>예시 계획의 결과부터 바로 보여드립니다.</span>
+        </div>
+        <button type="button" className="btn primary" onClick={showSample}>
+          샘플 결과 보기
         </button>
       </div>
       <p className="demo-note">
-데모입니다. 점수는 예시예요.
+        샘플 체험입니다. 규칙 기반 축소판이라 점수는 예시예요.
       </p>
 
-      {results && total !== null && (
+      {results && total !== null && worst && (
         <>
+          <p className="sample-plan">예시 계획: “{shownPlan}”</p>
+          <div className="summary-grid">
+            <article className="summary-card danger">
+              <span>가장 큰 위험 1개</span>
+              <strong>
+                {worst.direction} — {worst.finding}
+              </strong>
+            </article>
+            <article className="summary-card">
+              <span>다음에 확인할 일 1개</span>
+              <strong>{worst.question}</strong>
+            </article>
+          </div>
+          <p className="verdict">
+            종합 안전도 {total}점
+            <span className="stamp">
+              {total < 50 ? "고위험" : total < 70 ? "보완 필요" : "실행 검토"}
+            </span>
+          </p>
           <div className="attacks">
             {results.map((r) => (
               <article
@@ -56,12 +81,32 @@ export default function CrashDemo() {
               </article>
             ))}
           </div>
-          <p className="verdict">
-            종합 안전도 {total}점
-            <span className="stamp">{total < 50 ? "고위험" : total < 70 ? "보완 필요" : "실행 검토"}</span>
-          </p>
         </>
       )}
+
+      <div className="custom-plan">
+        <label htmlFor="plan">내 계획도 넣어보기</label>
+        <textarea
+          id="plan"
+          value={plan}
+          maxLength={DEMO_MAX_INPUT}
+          onChange={(e) => setPlan(e.target.value)}
+          placeholder="예: 대출을 받아 무인 카페를 열고, 혼자 운영하면서 월세와 고정비를 감당할 계획입니다."
+        />
+        <div className="meta">
+          <span>
+            {plan.length} / {DEMO_MAX_INPUT}자
+          </span>
+          <button
+            type="button"
+            className="btn ghost"
+            onClick={runMine}
+            disabled={!plan.trim()}
+          >
+            내 계획 검증
+          </button>
+        </div>
+      </div>
     </div>
   );
 }

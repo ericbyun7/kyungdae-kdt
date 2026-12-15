@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "마이키 | AI 웹 서비스 개발자",
   description:
-    "AI 웹 서비스 개발자 마이키의 포트폴리오. 아이디어를 설계하고 작동하는 서비스로 만듭니다. 대표 프로젝트 스킬자판기와 AI 크래시테스트를 직접 체험해 보세요.",
+    "실행 전에 실패할 이유부터 찾는 AI 웹 서비스 개발자 마이키의 포트폴리오. 대표작 스킬자판기와 AI 크래시테스트 샘플 결과를 바로 볼 수 있습니다.",
   keywords: [
     "AI 웹 서비스 개발자",
     "AI 업무 자동화",
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "마이키 | AI 웹 서비스 개발자",
     description:
-      "아이디어를 설계하고, 작동하는 서비스로 만듭니다. AI 크래시테스트 미니 체험 포함.",
+      "실행 전에 실패할 이유부터 찾는 AI 웹 개발자, 마이키입니다. 크래시테스트 샘플 결과 포함.",
     url: siteUrl,
     siteName: "마이키 포트폴리오",
     locale: "ko_KR",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "마이키 | AI 웹 서비스 개발자",
-    description: "아이디어를 설계하고, 작동하는 서비스로 만듭니다.",
+    description: "실행 전에 실패할 이유부터 찾는 AI 웹 개발자, 마이키입니다.",
   },
   robots: { index: true, follow: true },
 };

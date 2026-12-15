@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { defaultContent, loadContent, type SiteContent } from "@/lib/content";
+import { loadContent, type SiteContent } from "@/lib/content";
 import CrashDemo from "./CrashDemo";
 import ContactForm from "./ContactForm";
 
@@ -11,11 +11,12 @@ const FACTS: [string, string][] = [
   ["1", "대표 프로젝트, 크래시테스트"],
 ];
 
-const ECOSYSTEM: [string, string, string][] = [
-  ["01", "AI 사용설명서", "AI, 실제로 써먹는 법"],
-  ["02", "실패연구소", "실패 사례 해부"],
-  ["03", "소비의 기술", "돈 새는 결정 막기"],
-  ["04", "채널 4개", "네이버 · 인스타 · 스레드 · 유튜브"],
+// href가 있는 것만 실제로 연결된 것. 나머지는 준비 중으로 표시한다.
+const ECOSYSTEM: { no: string; title: string; desc: string; href: string | null }[] = [
+  { no: "01", title: "AI 사용설명서", desc: "AI, 실제로 써먹는 법", href: null },
+  { no: "02", title: "실패연구소", desc: "실패 사례 해부", href: null },
+  { no: "03", title: "소비의 기술", desc: "돈 새는 결정 막기", href: null },
+  { no: "04", title: "채널 4개", desc: "네이버 · 인스타 · 스레드 · 유튜브", href: null },
 ];
 
 const STACK: [string, string][] = [
@@ -76,16 +77,16 @@ function CrashFlow() {
 
 function EcosystemDiagram() {
   const nodes: [string, string][] = [
-    ["랜딩", "이 페이지"],
-    ["블로그 3", "글 자동 발행"],
-    ["채널 4", "사람 모으기"],
-    ["스킬자판기", "수익"],
+    ["랜딩", "이 페이지 · 연결됨"],
+    ["블로그 3", "준비 중"],
+    ["채널 4", "준비 중"],
+    ["스킬자판기", "준비 중"],
   ];
   return (
     <div className="flow" aria-label="프로젝트 구조도">
       {nodes.map(([title, cap], i) => (
         <div className="flow-wrap" key={title}>
-          <article className={`flow-step ${i === nodes.length - 1 ? "highlight" : ""}`}>
+          <article className={`flow-step ${i === 0 ? "highlight" : "pending"}`}>
             <strong className="node-title">{title}</strong>
             <span>{cap}</span>
           </article>
@@ -116,12 +117,20 @@ function Gauge() {
   );
 }
 
-export default function HomeClient() {
-  const [content, setContent] = useState<SiteContent>(defaultContent);
+export default function HomeClient({
+  initialContent,
+  serverStored,
+}: {
+  initialContent: SiteContent;
+  serverStored: boolean;
+}) {
+  const [content, setContent] = useState<SiteContent>(initialContent);
 
   useEffect(() => {
-    setContent(loadContent());
-  }, []);
+    // Server content (Supabase) wins for every visitor. localStorage is
+    // only an offline fallback before the server env is configured.
+    if (!serverStored) setContent(loadContent());
+  }, [serverStored]);
 
   const steps: [string, string, string][] = [
     ["1", "문제", content.featuredProblem],
@@ -138,8 +147,8 @@ export default function HomeClient() {
             {content.name} <span>| {content.role}</span>
           </a>
           <nav aria-label="주요 섹션">
-            <a href="#demo">체험</a>
             <a href="#about">소개</a>
+            <a href="#demo">샘플 체험</a>
             <a href="#project">프로젝트</a>
             <a href="#contact">문의</a>
           </nav>
@@ -153,10 +162,10 @@ export default function HomeClient() {
             <p className="sub">{content.subheadline}</p>
             <div className="buttons">
               <a className="btn primary" href="#demo">
-                크래시테스트 체험
+                샘플 결과 보기
               </a>
-              <a className="btn ghost" href="#contact">
-                프로젝트 문의
+              <a className="btn ghost" href="#about">
+                마이키 소개
               </a>
             </div>
           </div>
@@ -166,18 +175,9 @@ export default function HomeClient() {
       </header>
 
       <main>
-        <section id="demo">
-          <div className="wrap">
-            <p className="kicker">LIVE DEMO</p>
-            <h2>계획을 넣으면, 네 방향에서 공격합니다.</h2>
-            <CrashFlow />
-            <CrashDemo />
-          </div>
-        </section>
-
         <section id="about" className="alt">
           <div className="wrap">
-            <p className="kicker">ABOUT</p>
+            <p className="kicker">마이키 소개</p>
             <h2>
               {content.name}, {content.role}
             </h2>
@@ -194,11 +194,25 @@ export default function HomeClient() {
           </div>
         </section>
 
+        <section id="demo">
+          <div className="wrap">
+            <p className="kicker">샘플 체험</p>
+            <h2>예시 결과부터 보세요.</h2>
+            <CrashFlow />
+            <CrashDemo />
+          </div>
+        </section>
+
         <section id="project">
           <div className="wrap">
-            <p className="kicker">FEATURED</p>
-            <h2>스킬자판기 · AI 크래시테스트</h2>
-            <p className="lead">AI 구독 말고, 필요한 능력만 사세요.</p>
+            <p className="kicker">대표작</p>
+            <h2>소개를 증명하는 대표작, 스킬자판기</h2>
+            <p className="lead">실행 전에 실패할 이유를 찾는다는 말을, 이 서비스로 증명합니다.</p>
+            <ul className="built-list">
+              {content.built.split("\n").filter(Boolean).map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
             <div className="steps">
               {steps.map(([no, title, body]) => (
                 <article className="step" key={no}>
@@ -222,16 +236,19 @@ export default function HomeClient() {
 
         <section className="alt" id="ecosystem">
           <div className="wrap">
-            <p className="kicker">BLOG × CHANNEL</p>
+            <p className="kicker">블로그 × 채널</p>
             <h2>블로그 3개, 채널 4개.</h2>
-            <p className="lead">사람을 모으고, 스킬자판기로 연결합니다.</p>
+            <p className="lead">연결된 것만 강조합니다. 나머지는 준비 중입니다.</p>
             <EcosystemDiagram />
             <div className="cards">
-              {ECOSYSTEM.map(([no, title, desc]) => (
-                <article className="card eco" key={no}>
-                  <div className="no">{no}</div>
-                  <h3>{title}</h3>
-                  <p>{desc}</p>
+              {ECOSYSTEM.map((item) => (
+                <article className={`card eco ${item.href ? "" : "pending"}`} key={item.no}>
+                  <div className="no">{item.no}</div>
+                  <h3>
+                    {item.href ? <a href={item.href}>{item.title}</a> : item.title}
+                    {!item.href && <span className="badge">준비 중</span>}
+                  </h3>
+                  <p>{item.desc}</p>
                 </article>
               ))}
             </div>
@@ -240,7 +257,7 @@ export default function HomeClient() {
 
         <section id="stack">
           <div className="wrap">
-            <p className="kicker">STACK</p>
+            <p className="kicker">기술</p>
             <h2>쓰는 기술, 쓰는 이유.</h2>
             <div className="stack-grid">
               {STACK.map(([tech, why]) => (
@@ -268,7 +285,7 @@ export default function HomeClient() {
 
         <section id="contact">
           <div className="wrap">
-            <p className="kicker">CONTACT</p>
+            <p className="kicker">문의</p>
             <h2>Contact me</h2>
             <p className="lead">문의는 이메일로 도착합니다.</p>
             <ContactForm />

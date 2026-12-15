@@ -1,4 +1,9 @@
 import HomeClient from "@/components/HomeClient";
+import { getServerContent } from "@/lib/server-content";
+
+// Content comes from Supabase when configured, so admin edits are visible
+// to every visitor without a redeploy.
+export const dynamic = "force-dynamic";
 
 const faqJsonLd = {
   "@context": "https://schema.org",
@@ -28,10 +33,12 @@ const personJsonLd = {
   "@type": "Person",
   name: "마이키",
   jobTitle: "AI 웹 서비스 개발자",
-  description: "아이디어를 설계하고, 작동하는 서비스로 만드는 AI 웹 서비스 개발자.",
+  description:
+    "실행 전에 실패할 이유부터 찾는 AI 웹 서비스 개발자 마이키의 포트폴리오.",
 };
 
-export default function Page() {
+export default async function Page() {
+  const { content, mode } = await getServerContent();
   return (
     <>
       <script
@@ -42,7 +49,7 @@ export default function Page() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
-      <HomeClient />
+      <HomeClient initialContent={content} serverStored={mode === "supabase"} />
     </>
   );
 }
