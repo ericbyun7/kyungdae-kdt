@@ -120,6 +120,7 @@ export default function HomeClient({
 
   return (
     <>
+      <a className="skip-link" href="#main">본문으로 건너뛰기</a>
       <header className="site">
         <div className="wrap nav">
           <a className="brand" href="#top">
@@ -158,7 +159,7 @@ export default function HomeClient({
         <div className="stripe" aria-hidden="true" />
       </header>
 
-      <main>
+      <main id="main">
         <section id="about" className="alt">
           <div className="wrap">
             <p className="kicker">마이키 소개</p>
@@ -281,7 +282,7 @@ export default function HomeClient({
 
         <section className="alt" id="faq">
           <div className="wrap">
-            <p className="kicker">FAQ</p>
+            <p className="kicker">질문과 답</p>
             <h2>자주 묻는 질문</h2>
             {FAQ.map(([q, a]) => (
               <details className="faq" key={q}>

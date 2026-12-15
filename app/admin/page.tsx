@@ -168,6 +168,7 @@ export default function AdminPage() {
                 비밀번호
                 <input
                   type="password"
+                  autoComplete="current-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && void login()}
@@ -181,7 +182,7 @@ export default function AdminPage() {
                   홈으로
                 </a>
               </div>
-              {error && <p className="form-status error">{error}</p>}
+              {error && <p className="form-status error" role="alert">{error}</p>}
             </div>
           ) : (
             <div className="admin-form">
@@ -264,8 +265,8 @@ export default function AdminPage() {
                   </button>
                 )}
               </div>
-              {status && <p className="form-status">{status}</p>}
-              {error && <p className="form-status error">{error}</p>}
+              {status && <p className="form-status" role="status">{status}</p>}
+              {error && <p className="form-status error" role="alert">{error}</p>}
             </div>
           )}
         </div>

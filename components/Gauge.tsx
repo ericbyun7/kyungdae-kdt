@@ -46,8 +46,8 @@ export default function Gauge({
   }, [animate, target]);
 
   return (
-    <div className="gauge" aria-hidden="true">
-      <svg viewBox="0 0 320 190" role="img">
+    <div className="gauge" role="img" aria-label={`${title}. ${caption}`}>
+      <svg viewBox="0 0 320 190" aria-hidden="true">
         <path d="M30 170 A130 130 0 0 1 290 170" fill="none" stroke="#3a3f47" strokeWidth="26" />
         <path d="M30 170 A130 130 0 0 1 105 62" fill="none" stroke="#d93a2b" strokeWidth="26" />
         <path d="M105 62 A130 130 0 0 1 215 62" fill="none" stroke="var(--caution)" strokeWidth="26" />
@@ -68,11 +68,11 @@ export default function Gauge({
         />
         <circle cx="160" cy="170" r="14" fill="#f2f3f5" />
       </svg>
-      <div className="gauge-label">
+      <div className="gauge-label" aria-hidden="true">
         <strong>{title}</strong>
         <span>{caption}</span>
       </div>
-      {stamp && <span className="hero-stamp">{stamp}</span>}
+      {stamp && <span className="hero-stamp" aria-hidden="true">{stamp}</span>}
     </div>
   );
 }

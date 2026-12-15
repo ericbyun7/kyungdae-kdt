@@ -32,6 +32,7 @@ export default function CrashDemo({ sampleSignal = 0 }: { sampleSignal?: number 
     if (sampleSignal > 0) {
       showSample();
       rootRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      rootRef.current?.focus({ preventScroll: true });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sampleSignal]);
@@ -55,7 +56,7 @@ export default function CrashDemo({ sampleSignal = 0 }: { sampleSignal?: number 
     };
 
   return (
-    <div className="rig" ref={rootRef}>
+    <div className="rig" ref={rootRef} tabIndex={-1} aria-label="샘플 체험">
       <div className="sample-head">
         <div>
           <strong>빈 칸부터 보지 마세요.</strong>
@@ -71,7 +72,7 @@ export default function CrashDemo({ sampleSignal = 0 }: { sampleSignal?: number 
       </p>
 
       {report && (
-        <div className="result" key={runId}>
+        <div className="result" key={runId} aria-live="polite">
           <p className="sample-plan">
             {isSample ? "예시 계획" : "내 계획"}: “{shownPlan}”
           </p>

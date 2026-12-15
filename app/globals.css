@@ -654,3 +654,22 @@ section.alt .flow-step { background: var(--paper); }
 .chip { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; color: var(--muted); }
 .chip b { color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { .questions-first { animation: none; } }
+
+/* Self-review fixes: contrast, touch targets, skip link, overflow */
+.kicker { color: #b92c1f; }
+.skip-link { position: absolute; left: 16px; top: -60px; z-index: 20; background: var(--brand-yellow); color: var(--asphalt); font-weight: 800; padding: 12px 18px; border-radius: 0 0 8px 8px; }
+.skip-link:focus { top: 0; }
+.nav nav a, .brand { display: inline-block; padding: 10px 4px; }
+section[id], .hero[id] { scroll-margin-top: 16px; }
+form.contact { position: relative; }
+.honeypot { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+body { overflow-x: clip; }
+.rig:focus-visible { outline: 3px solid var(--brand-yellow); outline-offset: 3px; }
+@media (max-width: 640px) {
+  .wrap { padding: 0 18px; }
+  .nav { gap: 4px; }
+  .nav nav { gap: 4px 12px; }
+  .buttons .btn { flex: 1 1 150px; text-align: center; }
+  .eco-line { line-height: 1.9; }
+  .badge { margin-left: 4px; }
+}

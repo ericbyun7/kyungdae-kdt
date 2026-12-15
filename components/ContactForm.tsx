@@ -38,7 +38,7 @@ export default function ContactForm() {
       </label>
       <label>
         답 받을 메일 주소
-        <input name="email" type="email" required maxLength={100} autoComplete="email" />
+        <input name="email" type="email" inputMode="email" required maxLength={100} autoComplete="email" />
       </label>
       <label>
         어떤 문의인가요?
@@ -54,7 +54,7 @@ export default function ContactForm() {
         <textarea name="message" required maxLength={2000} rows={6} />
       </label>
       {/* Honeypot: humans never see or fill this; bots that do are dropped. */}
-      <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", top: "auto", width: 1, height: 1, overflow: "hidden" }}>
+      <div aria-hidden="true" className="honeypot">
         <label>
           회사
           <input name="company" tabIndex={-1} autoComplete="off" />
@@ -64,7 +64,7 @@ export default function ContactForm() {
         문의 보내기
       </button>
       {status.message && (
-        <p className={`form-status ${status.kind === "error" ? "error" : ""}`} role="status">
+        <p className={`form-status ${status.kind === "error" ? "error" : ""}`} role="status" aria-live="polite">
           {status.message}
         </p>
       )}
