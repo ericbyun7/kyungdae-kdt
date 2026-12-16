@@ -31,10 +31,10 @@ const faqJsonLd = {
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "마이키",
+  name: "Mikey",
   jobTitle: "AI 웹 서비스 개발자",
   description:
-    "시작하기 전에 망할 이유부터 찾아주는 AI 웹사이트를 만드는 마이키예요.",
+    "시작하기 전에 망할 이유부터 찾아주는 AI 웹사이트를 만드는 Mikey예요.",
 };
 
 export default async function Page() {

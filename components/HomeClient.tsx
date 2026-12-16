@@ -147,10 +147,10 @@ export default function HomeClient({
                 className="btn primary"
                 onClick={() => setSampleSignal((n) => n + 1)}
               >
-                샘플 결과 보기
+                샘플로 내 계획 점검하기
               </button>
               <a className="btn ghost" href="#about">
-                마이키 소개
+                Mikey 소개
               </a>
             </div>
           </div>
@@ -162,7 +162,7 @@ export default function HomeClient({
       <main id="main">
         <section id="about" className="alt">
           <div className="wrap">
-            <p className="kicker">마이키 소개</p>
+            <p className="kicker">Mikey 소개</p>
             <h2>안녕하세요, {content.name}예요.</h2>
             <p className="lead">{content.role}로 일하고 있어요.</p>
             <p className="big-line">{content.philosophy}</p>
@@ -237,10 +237,14 @@ export default function HomeClient({
         <section className="alt" id="ecosystem">
           <div className="wrap">
             <p className="kicker">블로그 × 채널</p>
-            <h2>블로그 3개와 채널 4개도 준비 중이에요.</h2>
-            <p className="lead">지금 되는 것만 표시했어요. 나머지는 아직 준비 중이에요.</p>
+            <h2>블로그 3개는 공개됐어요.</h2>
+            <p className="lead">지금 되는 것만 표시했어요. 채널과 스킬자판기는 아직 준비 중이에요.</p>
             <p className="eco-line">
-              이 사이트 <b>되는 중</b> · 블로그 3개(AI 사용설명서·실패연구소·소비의 기술) <span className="badge">준비 중</span> · 채널 4개(네이버·인스타·스레드·유튜브) <span className="badge">준비 중</span> · 스킬자판기 <span className="badge">준비 중</span>
+              이 사이트 <b>되는 중</b> · 블로그 3개 공개 중:{" "}
+              <a href="https://mikey-fail-lab.vercel.app" target="_blank" rel="noreferrer">실패연구소</a> ·{" "}
+              <a href="https://mikey-ai-guide.vercel.app" target="_blank" rel="noreferrer">AI 사용설명서</a> ·{" "}
+              <a href="https://mikey-spending.vercel.app" target="_blank" rel="noreferrer">소비의 기술</a>{" "}
+              · 채널 4개(네이버·인스타·스레드·유튜브) <span className="badge">준비 중</span> · 스킬자판기 <span className="badge">준비 중</span>
             </p>
           </div>
         </section>

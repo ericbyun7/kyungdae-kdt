@@ -20,7 +20,7 @@ export type SiteContent = {
   subheadline: string;
   philosophy: string;
   about: string;
-  /** What 마이키 built directly, one line per row. */
+  /** What Mikey built directly, one line per row. */
   built: string;
   featuredProblem: string;
   featuredDesign: string;
@@ -32,11 +32,11 @@ export type SiteContent = {
 export const STORAGE_KEY = "landing-content-v5";
 
 export const defaultContent: SiteContent = {
-  name: "마이키",
+  name: "Mikey",
   role: "AI 웹 서비스 개발자",
   headline: "시작하기 전에, 망할 이유부터 찾아주는 AI 웹사이트를 만들어요.",
   subheadline:
-    "안녕하세요, 마이키예요. 계획을 넣으면 돈·손님·법·운영 네 쪽에서 위험한 점을 먼저 알려주는 서비스를 만들고 있어요.",
+    "안녕하세요, Mikey예요. 계획을 넣으면 돈·손님·법·운영 네 쪽에서 위험한 점을 먼저 알려주는 서비스를 만들고 있어요.",
   philosophy:
     "자동차는 팔기 전에 부딪혀 보는 시험을 해요. 큰일도 시작하기 전에 약한 곳부터 찾아야 해요.",
   about:
@@ -95,9 +95,12 @@ const STRING_KEYS = [
  * admin save. Anything the owner actually changed is kept as-is.
  */
 const LEGACY_DEFAULTS: Partial<Record<(typeof STRING_KEYS)[number], string | string[]>> = {
+  name: "마이키",
   headline: "실행 전에 실패할 이유부터 찾는 AI 웹 개발자, 마이키입니다.",
-  subheadline:
+  subheadline: [
     "AI 웹 서비스 개발자 마이키의 포트폴리오입니다. 만든 것으로 증명합니다.",
+    "안녕하세요, 마이키예요. 계획을 넣으면 돈·손님·법·운영 네 쪽에서 위험한 점을 먼저 알려주는 서비스를 만들고 있어요.",
+  ],
   philosophy:
     "자동차는 출시 전에 충돌 테스트를 받습니다. 중요한 결정도 실행 전에 검증해야 합니다.",
   about:
