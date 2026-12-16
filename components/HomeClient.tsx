@@ -139,16 +139,24 @@ export default function HomeClient({
             <p className="role">
               {content.name} · {content.role}
             </p>
-            <h1>{content.headline}</h1>
-            <p className="sub">{content.subheadline}</p>
+            <h1>계획에서 빠진 질문을 찾아드립니다</h1>
+            <p className="sub">
+              카페·앱·가게처럼 새 일을 준비하는 분이, 시작하기 전에
+              돈·손님·법·운영에서 먼저 답해야 할 질문을 샘플로 바로
+              확인해볼 수 있어요.
+            </p>
+            <p className="sub">
+              지금 공개된 건 <b>크래시테스트 샘플</b>이에요.
+              스킬자판기 크레딧·결제는 아직 준비 중이라 돈을 받지 않아요.
+            </p>
             <div className="buttons">
-              <button
-                type="button"
+              <a
                 className="btn primary"
+                href="#demo"
                 onClick={() => setSampleSignal((n) => n + 1)}
               >
-                샘플로 내 계획 점검하기
-              </button>
+                크래시테스트 샘플 보기
+              </a>
               <a className="btn ghost" href="#about">
                 Mikey 소개
               </a>
