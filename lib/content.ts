@@ -46,7 +46,7 @@ export const defaultContent: SiteContent = {
   featuredProblem:
     "시작하고 나서야 약한 곳이 보이면, 되돌리기 어려워요.",
   featuredDesign:
-    "필요한 AI 기능만 골라 쓰고, 쓴 만큼만 내는 자판기처럼 만들었어요.",
+    "필요한 AI 기능만 골라 쓰는 자판기처럼 만들고 있어요. 크레딧·결제는 준비 중이에요.",
   featuredBuild:
     "이 사이트와 같은 기술로 만들었어요. 네 쪽에서 따져보는 AI가 핵심이에요.",
   featuredVerify:
@@ -55,7 +55,7 @@ export const defaultContent: SiteContent = {
     {
       title: "스킬자판기 · AI 크래시테스트",
       description:
-        "계획을 넣으면 돈·손님·법·운영 네 쪽에서 위험한 점을 찾아줘요.",
+        "계획을 넣으면 돈·손님·법·운영 네 쪽에서 위험한 점을 찾아줘요. 지금은 샘플이 공개돼 있고, 크레딧·결제는 준비 중이에요.",
       tags: "Next.js, Supabase, AI 에이전트",
     },
     {

@@ -49,7 +49,7 @@ const FAQ: [string, string][] = [
   ],
   [
     "스킬자판기는 어떻게 돈을 내나요?",
-    "매달 내는 게 아니에요. 한 번 쓸 때마다 조금씩 내요.",
+    "아직 준비 중이에요. 지금은 크래시테스트 샘플만 공개돼 있어요. 크레딧과 결제는 준비 중이라 지금은 돈을 받지 않아요.",
   ],
   ["문의는 어떻게 하나요?", "아래 칸에 써서 보내면 메일로 답해요."],
   [
@@ -206,8 +206,8 @@ export default function HomeClient({
         <section id="project">
           <div className="wrap">
             <p className="kicker">만든 것</p>
-            <h2>제가 만든 것, 스킬자판기</h2>
-            <p className="lead">말로만 하지 않고, 직접 만든 걸로 보여드릴게요.</p>
+            <h2>공개된 것, 크래시테스트 샘플</h2>
+            <p className="lead">크래시테스트 샘플은 지금 바로 써볼 수 있어요. 스킬자판기의 크레딧·결제 기능은 아직 준비 중이에요.</p>
             <ul className="built-list">
               {content.built.split("\n").filter(Boolean).map((line) => (
                 <li key={line}>{line}</li>
@@ -238,13 +238,13 @@ export default function HomeClient({
           <div className="wrap">
             <p className="kicker">블로그 × 채널</p>
             <h2>블로그 3개는 공개됐어요.</h2>
-            <p className="lead">지금 되는 것만 표시했어요. 채널과 스킬자판기는 아직 준비 중이에요.</p>
+            <p className="lead">지금 되는 것만 표시했어요. 채널과 스킬자판기 크레딧·결제는 아직 준비 중이에요.</p>
             <p className="eco-line">
               이 사이트 <b>되는 중</b> · 블로그 3개 공개 중:{" "}
               <a href="https://mikey-fail-lab.vercel.app" target="_blank" rel="noreferrer">실패연구소</a> ·{" "}
               <a href="https://mikey-ai-guide.vercel.app" target="_blank" rel="noreferrer">AI 사용설명서</a> ·{" "}
               <a href="https://mikey-spending.vercel.app" target="_blank" rel="noreferrer">소비의 기술</a>{" "}
-              · 채널 4개(네이버·인스타·스레드·유튜브) <span className="badge">준비 중</span> · 스킬자판기 <span className="badge">준비 중</span>
+              · 채널 4개(네이버·인스타·스레드·유튜브) <span className="badge">준비 중</span> · 스킬자판기 크레딧·결제 <span className="badge">준비 중</span>
             </p>
           </div>
         </section>
