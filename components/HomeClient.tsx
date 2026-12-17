@@ -325,6 +325,15 @@ export default function HomeClient({
           <p>
             {content.name} · {content.role} · <a href="/admin">관리자</a>
           </p>
+          <nav className="footer-sns" aria-label="Mikey 채널">
+            <a href="https://blog.naver.com/mikeylog/224520049780" target="_blank" rel="noreferrer">네이버 블로그</a>
+            <a href="https://www.instagram.com/p/DhCG3-HDCgf/" target="_blank" rel="noreferrer">인스타그램</a>
+            <a href="https://www.threads.com/@closedb2/post/DhCCuYWjuO0" target="_blank" rel="noreferrer">스레드</a>
+            <a href="https://youtube.com/shorts/bAkx75Kdno0" target="_blank" rel="noreferrer">유튜브</a>
+            <a href="https://mikey-fail-lab.vercel.app" target="_blank" rel="noreferrer">실패연구소</a>
+            <a href="https://mikey-ai-guide.vercel.app" target="_blank" rel="noreferrer">AI 사용설명서</a>
+            <a href="https://mikey-spending.vercel.app" target="_blank" rel="noreferrer">소비의 기술</a>
+          </nav>
         </div>
       </footer>
     </>
