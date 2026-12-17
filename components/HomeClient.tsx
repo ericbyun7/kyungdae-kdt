@@ -245,14 +245,19 @@ export default function HomeClient({
         <section className="alt" id="ecosystem">
           <div className="wrap">
             <p className="kicker">블로그 × 채널</p>
-            <h2>블로그 3개는 공개됐어요.</h2>
-            <p className="lead">지금 되는 것만 표시했어요. 채널과 스킬자판기 크레딧·결제는 아직 준비 중이에요.</p>
+            <h2>블로그 3개와 채널 4개가 공개됐어요.</h2>
+            <p className="lead">지금 되는 것만 표시했어요. 스킬자판기 크레딧·결제는 아직 준비 중이에요.</p>
             <p className="eco-line">
               이 사이트 <b>되는 중</b> · 블로그 3개 공개 중:{" "}
               <a href="https://mikey-fail-lab.vercel.app" target="_blank" rel="noreferrer">실패연구소</a> ·{" "}
               <a href="https://mikey-ai-guide.vercel.app" target="_blank" rel="noreferrer">AI 사용설명서</a> ·{" "}
               <a href="https://mikey-spending.vercel.app" target="_blank" rel="noreferrer">소비의 기술</a>{" "}
-              · 채널 4개(네이버·인스타·스레드·유튜브) <span className="badge">준비 중</span> · 스킬자판기 크레딧·결제 <span className="badge">준비 중</span>
+              · 채널 4개 공개 중:{" "}
+              <a href="https://blog.naver.com/mikeylog/224520049780" target="_blank" rel="noreferrer">네이버</a> ·{" "}
+              <a href="https://www.instagram.com/p/DhCG3-HDCgf/" target="_blank" rel="noreferrer">인스타그램</a> ·{" "}
+              <a href="https://www.threads.com/@closedb2/post/DhCCuYWjuO0" target="_blank" rel="noreferrer">스레드</a> ·{" "}
+              <a href="https://youtube.com/shorts/bAkx75Kdno0" target="_blank" rel="noreferrer">유튜브</a>{" "}
+              · 스킬자판기 크레딧·결제 <span className="badge">준비 중</span>
             </p>
           </div>
         </section>
