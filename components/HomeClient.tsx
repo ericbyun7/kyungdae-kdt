@@ -131,6 +131,7 @@ export default function HomeClient({
             <a href="#services">할 수 있는 일</a>
             <a href="#demo">샘플 체험</a>
             <a href="#project">프로젝트</a>
+            <a href="#pricing">가격</a>
             <a href="#contact">문의</a>
           </nav>
         </div>
@@ -242,6 +243,48 @@ export default function HomeClient({
           </div>
         </section>
 
+        <section id="pricing">
+          <div className="wrap">
+            <p className="kicker">가격</p>
+            <h2>지금은 샘플만 무료예요.</h2>
+            <p className="lead">
+              아래 유료 가격은 <b>예정 가격</b>이에요. 아직 결제 안 받아요.
+              준비 중이에요.
+            </p>
+            <div className="cards">
+              <article className="card pricing-card">
+                <span className="badge">지금 가능</span>
+                <h3>크래시테스트 샘플</h3>
+                <p className="price">무료</p>
+                <p>예시 계획으로, 먼저 답해야 할 질문을 바로 확인해요.</p>
+                <p><a href="#demo">샘플 보기</a></p>
+              </article>
+              <article className="card pricing-card">
+                <span className="badge">준비 중</span>
+                <h3>정밀 점검</h3>
+                <p className="price">예정 2,900원 <small>/ 1회</small></p>
+                <p>내 계획을 돈·손님·법·운영으로 더 자세히 따져봐요.</p>
+              </article>
+              <article className="card pricing-card">
+                <span className="badge">준비 중</span>
+                <h3>수정 후 재검증</h3>
+                <p className="price">예정 990원 <small>/ 1회</small></p>
+                <p>고친 계획을 다시 확인해, 빠진 질문이 줄었는지 봐요.</p>
+              </article>
+              <article className="card pricing-card">
+                <span className="badge">준비 중</span>
+                <h3>기업용 점검</h3>
+                <p className="price">예정 9,900원 <small>/ 1회</small></p>
+                <p>팀이 같이 볼 수 있게 질문과 위험한 곳을 정리해요.</p>
+              </article>
+            </div>
+            <p className="pricing-note">
+              예정 가격이라 바뀔 수 있어요. 지금은 돈을 받지 않아요.
+              결제가 열리면 여기에 먼저 알려요.
+            </p>
+          </div>
+        </section>
+
         <section className="alt" id="ecosystem">
           <div className="wrap">
             <p className="kicker">블로그 × 채널</p>
@@ -253,10 +296,10 @@ export default function HomeClient({
               <a href="https://mikey-ai-guide.vercel.app" target="_blank" rel="noreferrer">AI 사용설명서</a> ·{" "}
               <a href="https://mikey-spending.vercel.app" target="_blank" rel="noreferrer">소비의 기술</a>{" "}
               · 채널 4개 공개 중:{" "}
-              <a href="https://blog.naver.com/mikeylog/224520049780" target="_blank" rel="noreferrer">네이버</a> ·{" "}
-              <a href="https://www.instagram.com/p/DhCG3-HDCgf/" target="_blank" rel="noreferrer">인스타그램</a> ·{" "}
-              <a href="https://www.threads.com/@closedb2/post/DhCCuYWjuO0" target="_blank" rel="noreferrer">스레드</a> ·{" "}
-              <a href="https://youtube.com/shorts/bAkx75Kdno0" target="_blank" rel="noreferrer">유튜브</a>{" "}
+              <a href="https://blog.naver.com/mikeylog" target="_blank" rel="noreferrer">네이버</a> ·{" "}
+              <a href="https://www.instagram.com/mikey97kdt/" target="_blank" rel="noreferrer">인스타그램</a> ·{" "}
+              <a href="https://www.threads.com/@closedb2" target="_blank" rel="noreferrer">스레드</a> ·{" "}
+              <a href="https://www.youtube.com/@ericbyun7" target="_blank" rel="noreferrer">유튜브</a>{" "}
               · 스킬자판기 크레딧·결제 <span className="badge">준비 중</span>
             </p>
           </div>
@@ -326,10 +369,10 @@ export default function HomeClient({
             {content.name} · {content.role} · <a href="/admin">관리자</a>
           </p>
           <nav className="footer-sns" aria-label="Mikey 채널">
-            <a href="https://blog.naver.com/mikeylog/224520049780" target="_blank" rel="noreferrer">네이버 블로그</a>
-            <a href="https://www.instagram.com/p/DhCG3-HDCgf/" target="_blank" rel="noreferrer">인스타그램</a>
-            <a href="https://www.threads.com/@closedb2/post/DhCCuYWjuO0" target="_blank" rel="noreferrer">스레드</a>
-            <a href="https://youtube.com/shorts/bAkx75Kdno0" target="_blank" rel="noreferrer">유튜브</a>
+            <a href="https://blog.naver.com/mikeylog" target="_blank" rel="noreferrer">네이버 블로그</a>
+            <a href="https://www.instagram.com/mikey97kdt/" target="_blank" rel="noreferrer">인스타그램</a>
+            <a href="https://www.threads.com/@closedb2" target="_blank" rel="noreferrer">스레드</a>
+            <a href="https://www.youtube.com/@ericbyun7" target="_blank" rel="noreferrer">유튜브</a>
             <a href="https://mikey-fail-lab.vercel.app" target="_blank" rel="noreferrer">실패연구소</a>
             <a href="https://mikey-ai-guide.vercel.app" target="_blank" rel="noreferrer">AI 사용설명서</a>
             <a href="https://mikey-spending.vercel.app" target="_blank" rel="noreferrer">소비의 기술</a>

@@ -676,3 +676,12 @@ body { overflow-x: clip; }
   .eco-line { line-height: 1.9; }
   .badge { margin-left: 4px; }
 }
+
+/* Pricing (planned prices only, no payment yet) + contact consent */
+.pricing-card .badge { margin-left: 0; margin-bottom: 12px; }
+.pricing-card .price { font-size: 1.7rem; font-weight: 800; line-height: 1.2; margin: 4px 0 10px; color: var(--ink); }
+.pricing-card .price small { font-size: .95rem; font-weight: 700; color: var(--muted); }
+.pricing-note { margin: 20px 0 0; font-weight: 700; color: var(--muted); }
+form.contact label.consent { display: flex; align-items: flex-start; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; cursor: pointer; }
+form.contact label.consent input { width: 20px; height: 20px; flex: 0 0 auto; margin: 3px 0 0; padding: 0; }
+form.contact label.consent small { display: block; margin-top: 4px; font-weight: 400; color: var(--muted); }

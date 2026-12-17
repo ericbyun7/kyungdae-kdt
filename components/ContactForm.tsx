@@ -53,6 +53,16 @@ export default function ContactForm() {
         내용
         <textarea name="message" required maxLength={2000} rows={6} />
       </label>
+      <label className="consent">
+        <input name="consent" type="checkbox" required />
+        <span>
+          개인정보 수집·이용에 동의해요. (필수)
+          <small>
+            이름과 메일 주소를 문의 답변 목적으로만 써요. 동의 안 하면
+            보낼 수 없어요.
+          </small>
+        </span>
+      </label>
       {/* Honeypot: humans never see or fill this; bots that do are dropped. */}
       <div aria-hidden="true" className="honeypot">
         <label>

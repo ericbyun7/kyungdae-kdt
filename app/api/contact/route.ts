@@ -54,6 +54,18 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true });
   }
 
+  // Consent is required: the form checkbox sends "on"; API clients may
+  // send boolean true. Anything else is rejected before sending mail.
+  if (body.consent !== true && body.consent !== "on") {
+    return NextResponse.json(
+      {
+        error:
+          "개인정보 수집·이용에 동의해 주세요. 동의 안 하면 보낼 수 없어요.",
+      },
+      { status: 400 },
+    );
+  }
+
   if (!name || !email || !message || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
     return NextResponse.json(
       { error: "이름, 올바른 이메일, 내용을 모두 입력해 주세요." },
@@ -93,7 +105,7 @@ export async function POST(req: Request) {
       to: CONTACT_TO,
       replyTo: email,
       subject: `[랜딩 문의 · ${topic}] ${name}님`,
-      text: `이름: ${name}\n이메일: ${email}\n종류: ${topic}\n\n${message}`,
+      text: `이름: ${name}\n이메일: ${email}\n종류: ${topic}\n개인정보 수집·이용 동의: 예\n\n${message}`,
     });
   } catch {
     return NextResponse.json(
